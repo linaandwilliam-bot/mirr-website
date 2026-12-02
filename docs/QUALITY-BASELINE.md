@@ -184,6 +184,12 @@ finding:
      fits before ordering" → "Fit checked against your real measurements
      — not a generic size chart".
    - The one-page pitch PDF had already been rewritten the same way.
+   - docs/OUTREACH.md (follow-up commit, same sprint): the outreach kit's
+     header listed **"reduces returns"** as locked language for brand
+     emails, which would have steered the next email back to the old
+     assertion. It now reads "built to reduce wrong-size returns (never
+     eliminates, never an industry percentage …)". The templates never
+     made the claim and are unchanged.
 
    **Deliberately left alone:** about.html "brands deserve fewer returns"
    and the value titled "Fewer returns is good for everyone" — statements

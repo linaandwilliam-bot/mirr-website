@@ -2,7 +2,9 @@
 
 Internal, not linked from any page. The material for contacting the first
 brands, versioned so it never gets retyped from memory. Everything below
-follows the site's locked language: **reduces returns** (never eliminates),
+follows the site's locked language: **built to reduce wrong-size returns**
+(never eliminates, never an industry percentage — we report each brand's own
+try-on and fit data instead; see QUALITY-BASELINE CONTENT FINDING #8),
 **pre-launch** (never "launched"), fit guidance is **guidance, not a
 guarantee**, no AI mentions, no invented statistics, no fake urgency.
 Answers and outcomes go in [outreach-log.md](outreach-log.md).
