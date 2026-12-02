@@ -51,22 +51,17 @@ Ingest is `INSERT ... ON CONFLICT(brand, event, day) DO UPDATE SET n = n + 1`.
 - `GET /stats` — full per-day breakdown; requires `X-Admin-Key`.
 - Anything else → `{ ok: true, service: 'mirr-metrics-worker' }`.
 
-## KNOWN ISSUE (found 2026-08-20, Sprint 90) — /stats is curl-only until a one-line deploy
+## RESOLVED (found 2026-08-20, Sprint 90; fixed 2026-12-03, Sprint 103) — /stats CORS
 
-`cors()` returns `Access-Control-Allow-Headers: Content-Type`, so a browser
-preflight for the `X-Admin-Key` header is rejected **even from the
-production origin** — metrics.html (the founder view) cannot reach /stats
-from any browser. The fix is one line in the deployed worker, in `cors()`:
-
-```
-'Access-Control-Allow-Headers': 'Content-Type, X-Admin-Key',
-```
-
-(exactly what mirr-brand-setup-worker already allows). Deploy that change,
-then update this folder's `worker.js` to match — in that order, so the repo
-copy never claims something the deployment doesn't do. Until then /stats
-works only from non-browser clients (curl sends no preflight), and
-metrics.html shows its honest "worker didn't respond" state.
+`cors()` used to return `Access-Control-Allow-Headers: Content-Type`, so a
+browser preflight for the `X-Admin-Key` header was rejected **even from the
+production origin**, and metrics.html could not reach /stats from any
+browser. The deployed worker now allows `Content-Type, X-Admin-Key` (the
+same as mirr-brand-setup-worker). It was deployed through the Cloudflare
+dashboard on 2026-12-03 (version 7d98e551) before this folder's `worker.js`
+was merged, so the repo never claimed more than the deployment did.
+Verified from https://www.trymirr.com/metrics: a cross-origin /stats call
+with a deliberately wrong key returns 401 instead of failing the preflight.
 
 - `ADMIN_KEY` (secret) — guards `/stats` and the no-Origin ingest side
   door.
