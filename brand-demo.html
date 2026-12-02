@@ -1589,7 +1589,9 @@ function runTryOn() {
         var pixelErr = parsed.error || '';
         var pixelMsg = parsed.message || errData.error || ('Submit failed: ' + res.status);
         var err = new Error(pixelMsg);
-        err.pixelCode = pixelErr;
+        // Sprint 105: the worker's own refusals (rate limit, daily cap) carry
+        // a top-level `code`; PixelAPI's carry theirs inside `detail`.
+        err.pixelCode = pixelErr || errData.code || '';
         throw err;
       }).catch(function(e) {
         if (e.pixelCode !== undefined) throw e;
@@ -1810,6 +1812,12 @@ function showFallbackResult(hadError, errMsg, pixelCode) {
     }
     if (code && code.startsWith('person_image_')) {
       return '📷 There was a problem with your photo — ' + (msg ? msg.split('.')[0] + '. Tap ← Back to try a different photo.' : 'please tap ← Back and try a different full-body photo.');
+    }
+    if (code === 'mirr_rate_limited') {
+      return "⏱ You've run a lot of try-ons this hour, so we've paused for a bit. Please try again a little later. Your fit scores below still work.";
+    }
+    if (code === 'mirr_daily_cap') {
+      return '⏱ Try-on is very busy today. Please try again tomorrow. Your fit scores below still work.';
     }
     if (code === 'garment_image_insufficient_framing') {
       return '⚠ Garment image issue — showing side-by-side preview instead.';

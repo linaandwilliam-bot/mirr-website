@@ -45,12 +45,25 @@ replacement would have to match.
   `person_image_social_ui` (screens/UI in frame), the wider
   `person_image_*` family, and `garment_image_insufficient_framing`.
   brand-demo turns each into a specific, honest shopper message.
+- **Spend guards (Sprint 105, worker v12):** allowlisted garment hosts,
+  allowed-origin POSTs, signed job ids on `/status`, and limits of 10
+  try-ons per IP per hour and 300 per UTC day. Over either limit, the
+  worker returns 429 with no PixelAPI call, and brand-demo shows a
+  friendly "try again later" note while the fit scores keep working. To
+  change the limits, see `workers/mirr-tryon-worker/README.md`.
 
 ### Pricing and what a rise does
 
 As recorded in the founders' unit-economics notes (2026-08; kept outside
 this repo — figures quoted in the Sprint 92 spec): **1 credit =
 US$0.001, a try-on uses ~11–12 credits**, so:
+
+> **Observed 2026-12-03 (Sprint 105 live check):** one real try-on of
+> `sample-shopper.jpg` × the Forest Compression Tee reported
+> `credits_used: 32`, nearly 3× the figure below. One data point, not yet
+> explained (image size? a pricing change?). Check the PixelAPI dashboard
+> and pricing page before relying on the table; at 32 credits a try-on is
+> ~US$0.032.
 
 | | Cost per try-on | 100 try-ons | 1,000 try-ons |
 |---|---|---|---|
