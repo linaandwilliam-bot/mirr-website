@@ -49,6 +49,15 @@ main{display:block}
 html,body{background:var(--page);color:var(--ink);font-family:var(--font-sans);font-weight:300;line-height:1.7}
 @media(prefers-color-scheme:dark){html,body{background:var(--page)!important;color:var(--ink)!important}}
 
+/* nav.js injects the back-nav markup only; each page owns its layout. These
+   match about.html, which uses the same variant. */
+nav{border-bottom:1px solid var(--line);padding:0 48px;position:sticky;top:0;background:var(--page);z-index:50}
+.nav-inner{display:flex;align-items:center;justify-content:space-between;height:62px}
+.logo{display:flex;align-items:baseline;text-decoration:none}
+.logo-word{font-family:var(--font-mono);font-size:20px;font-weight:500;letter-spacing:3px;color:var(--ink)}
+.logo-flip{display:inline-block;transform:scaleX(-1);color:var(--sky)}
+.nav-back{font-size:12px;color:var(--ink3);text-decoration:none}
+
 .hero{max-width:720px;margin:0 auto;padding:72px 24px 48px;text-align:center}
 .eyebrow{font-size:10px;letter-spacing:.24em;color:var(--ink4);margin-bottom:18px;display:flex;align-items:center;justify-content:center;gap:10px}
 .eyebrow::before,.eyebrow::after{content:"";width:16px;height:.5px;background:var(--sky)}
@@ -115,6 +124,7 @@ footer{padding:32px 24px;text-align:center}
 .footer-note a{color:var(--sky-text);text-decoration:none}
 
 @media(max-width:640px){
+  nav{padding:0 20px}
   .hero{padding:48px 20px 36px}
   .cost-row{flex-direction:column;gap:2px}
 }
