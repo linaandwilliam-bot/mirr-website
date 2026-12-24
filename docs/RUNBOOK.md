@@ -211,6 +211,42 @@ Your steps:
 
 ---
 
+## 3b. TURN ON THE PLUGIN FOR A BRAND'S OWN WEBSITE (Sprint 110)
+
+**Prototype: do not promise this to a brand yet.** It needs PixelAPI to raise
+Mirr's one-at-a-time queue limit, and an agreed price, first.
+
+The brand must already be live on Mirr with measured products (§3).
+
+1. In `brands.json`, add the brand's website(s) beside `store_url`:
+   `"embed_origins": ["https://www.example.com"]`. Copy the address from the
+   browser, up to the end of the domain, with no slash after it. `www.` and
+   the bare domain are different websites here; list both if both work.
+   Remove an entry to switch the plugin off for that site.
+2. Each product already has a permanent `id`. **Never change it**, even if the
+   product is renamed: store pages point at it.
+3. If the brand would rather use its own codes (SKU, Shopify handle), add them
+   to the product: `"store_ids": ["LS-1", "linen-shirt"]`.
+4. Run the pre-push checks and push. Allow 10 minutes for caches.
+5. The brand adds this to its product page template, once:
+
+   ```html
+   <div data-mirr-brand="BRAND-SLUG" data-mirr-product="PRODUCT-CODE"></div>
+   <script src="https://www.trymirr.com/mirr-embed.js" defer></script>
+   ```
+
+   On Shopify, `PRODUCT-CODE` can be `{{ product.handle }}`, with each handle
+   listed in `store_ids`. Products Mirr doesn't have simply show no button.
+6. No button where there should be one? The browser console says why, on a
+   line starting `[Mirr]`.
+
+What approval does: any website not listed is refused inside the Mirr window,
+which the other site cannot alter. What it does not do: stop someone running
+their own script outside a browser. The try-on worker's limits (10 per person
+per hour, 300 a day in total) cap that, and all approved stores share them.
+
+---
+
 ## 4. VERIFY LIVE (after every go-live)
 
 On https://www.trymirr.com (not localhost):

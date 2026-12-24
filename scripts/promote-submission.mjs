@@ -101,7 +101,13 @@ function mapProduct(p, i) {
   if (!p.front_photo) note(`${label}: no front photo URL in the submission — image left empty, add one before going live`);
   note(`${label}: no buy_url exists in submissions — the Buy button needs one before going live`);
 
+  // Permanent id (Sprint 110): made from the name once, then never changed,
+  // even if the product is renamed. Websites using the plugin point at it.
+  const id = slugify(p.name);
+  if (!id) die(`${label}: could not make an id from this name; add one by hand`);
+
   const out = {
+    id,
     cat: catRaw || 'OTHER',
     name: p.name,
     buy_url: null,
@@ -130,7 +136,7 @@ function mapProduct(p, i) {
   }
   // fit is deliberately left unset (engine defaults to regular) — whether a
   // garment is compression/fitted/relaxed is a human judgment call.
-  if (p.sku) out.sku = p.sku;
+  if (p.sku) out.store_ids = [String(p.sku)];
   return out;
 }
 
@@ -166,6 +172,11 @@ for (const mp of mapped) {
   if (idx >= 0) {
     if (!FORCE) { clashes.push(mp.name); continue; }
     note(`overwrote existing product "${brand.products[idx].name}" (--force)`);
+    // The id and store codes outlive a re-submission: live store pages use them.
+    const old = brand.products[idx];
+    if (old.id) mp.id = old.id;
+    const kept = [...new Set([...(old.store_ids || []), ...(mp.store_ids || [])])];
+    if (kept.length > 0) mp.store_ids = kept;
     brand.products[idx] = mp;
   } else {
     brand.products.push(mp);
@@ -175,6 +186,14 @@ if (clashes.length > 0) {
   die(`refusing to overwrite existing product(s) without --force: ${clashes.map((n) => `"${n}"`).join(', ')}`);
 }
 brand.products_count = brand.products.length;
+{
+  const seen = new Map();
+  for (const p of brand.products) for (const c of [p.id, ...(p.store_ids || [])]) {
+    const key = String(c).trim().toLowerCase();
+    if (seen.has(key)) die(`"${p.name}" and "${seen.get(key)}" would share the code "${c}"; give one of them a different id or store code`);
+    seen.set(key, p.name);
+  }
+}
 
 // ── Validate the proposed output against verify.mjs's schema rules ──
 // Same rules as scripts/verify.mjs enforces on brands.json — fail loudly

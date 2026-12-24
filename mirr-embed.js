@@ -5,12 +5,22 @@
  * never leaves the retailer's page.
  *
  * Prototype contract — mark any element with:
- *   data-mirr-product="<product-name-slug>"   (required; e.g. "forest-compression-tee")
- *   data-mirr-brand="<brand-slug>"            (optional; defaults to apex-active)
- *   data-mirr-size="<size>"                   (optional; preselects a stocked size)
- * The button renders immediately after that element.
- * TODO(Sprint 101): product ids are name-slugs because no stable product-id
- * registry exists yet (SKU? Mirr-assigned id?) — open question for Phase 2.
+ *   data-mirr-brand="<brand-slug>"   (required; the brand's key in brands.json)
+ *   data-mirr-product="<code>"       (required; the product's Mirr `id`, or any
+ *                                     of the store's own codes in `store_ids`)
+ *   data-mirr-size="<size>"          (optional; preselects a stocked size)
+ * The button renders immediately after that element, and only when BOTH hold
+ * (Sprint 110): this website is in the brand's `embed_origins`, and the code
+ * matches one of its products. So a store can put the mark in its product
+ * template once: pages Mirr doesn't know simply show no button. When there is
+ * no button, one console.info line tells whoever is installing it why.
+ *
+ * This check is a courtesy to the host page. The one that protects Mirr's
+ * try-on credits runs inside the iframe, on Mirr's origin, where the host page
+ * cannot change it (see brand-demo.html's embedHostOrigin()).
+ *
+ * Text in the code below is plain ASCII or HTML entities, because a store page
+ * may not be UTF-8.
  *
  * Boundaries: everything lives in this IIFE and two shadow roots. Nothing is
  * written to the host page's globals, styles cannot leak in either direction,
@@ -62,8 +72,8 @@
       '<style>' + OV_CSS + '</style>' +
       '<div class="ov" role="dialog" aria-modal="true" aria-label="Mirr virtual try-on (prototype)">' +
       '<div class="bk" part="backdrop"></div><div class="dl">' +
-      '<div class="hd"><span class="tt">MIRR — VIRTUAL TRY-ON (PROTOTYPE)</span>' +
-      '<button class="x" type="button" aria-label="Close try-on">×</button></div>' +
+      '<div class="hd"><span class="tt">MIRR &mdash; VIRTUAL TRY-ON (PROTOTYPE)</span>' +
+      '<button class="x" type="button" aria-label="Close try-on">&times;</button></div>' +
       '<iframe title="Mirr virtual try-on"></iframe>' +
       // Focus sentinel: Tab out of the iframe's last element lands here and
       // is sent back to the close button, so focus cycles inside the overlay
@@ -101,12 +111,11 @@
     } catch (e) { /* trap falls back to the sentinels */ }
   }
 
-  function open(ds, trigger) {
+  function open(brand, id, size, trigger) {
     if (!overlayHost) buildOverlay();
     lastTrigger = trigger;
-    var q = 'embed=1&product=' + encodeURIComponent(ds.mirrProduct || '');
-    if (ds.mirrBrand) q += '&brand=' + encodeURIComponent(ds.mirrBrand);
-    if (ds.mirrSize) q += '&size=' + encodeURIComponent(ds.mirrSize);
+    var q = 'embed=1&brand=' + encodeURIComponent(brand) + '&product=' + encodeURIComponent(id);
+    if (size) q += '&size=' + encodeURIComponent(size);
     iframe.src = BASE + '/brand-demo?' + q;
     overlayHost.shadowRoot.querySelector('.ov').classList.add('open');
     prevOverflow = document.body.style.overflow;
@@ -138,26 +147,58 @@
     }
   }), true);
   window.addEventListener('message', safe(function (ev) {
-    if (isOpen() && iframe && ev.source === iframe.contentWindow &&
-        ev.data && ev.data.type === 'mirr-embed:close') close();
+    if (!iframe || !iframe.contentWindow || ev.source !== iframe.contentWindow || !ev.data) return;
+    // The iframe asks who is hosting it. The browser stamps our real origin on
+    // the answer, so there is nothing to claim here, only to reply.
+    if (ev.data.type === 'mirr-embed:ready') ev.source.postMessage({ type: 'mirr-embed:host' }, ev.origin);
+    if (ev.data.type === 'mirr-embed:close' && isOpen()) close();
   }));
 
-  function inject(el) {
+  function code(v) { return String(v == null ? '' : v).trim().toLowerCase(); }
+
+  // A store code → the product's permanent Mirr id, or null.
+  function resolve(brand, wanted) {
+    var want = code(wanted);
+    var hit = want && (brand.products || []).filter(function (p) {
+      return p && p.id && [p.id].concat(p.store_ids || []).some(function (c) { return code(c) === want; });
+    })[0];
+    return hit ? hit.id : null;
+  }
+
+  function why(msg) { try { console.info('[Mirr] No try-on button: ' + msg); } catch (e) {} }
+
+  function inject(el, brand, id) {
     var host = document.createElement('span');
     var sh = host.attachShadow({ mode: 'open' });
     sh.innerHTML =
       '<style>' + BTN_CSS + '</style>' +
       '<button type="button" aria-label="Try it on with Mirr (prototype)">' +
-      '👗 TRY IT ON&nbsp;·&nbsp;MIR<span class="flip">R</span></button>';
+      '&#128087; TRY IT ON&nbsp;&middot;&nbsp;MIR<span class="flip">R</span></button>';
     sh.querySelector('button').addEventListener('click', safe(function (e) {
-      open(el.dataset, e.currentTarget);
+      open(brand, id, el.dataset.mirrSize, e.currentTarget);
     }));
     el.insertAdjacentElement('afterend', host);
   }
 
   var init = safe(function () {
     var marks = document.querySelectorAll('[data-mirr-product]');
-    for (var i = 0; i < marks.length; i++) inject(marks[i]);
+    if (!marks.length) return;
+    fetch(BASE + '/brands.json').then(function (r) {
+      if (!r.ok) throw new Error('HTTP ' + r.status);
+      return r.json();
+    }).then(function (data) {
+      for (var i = 0; i < marks.length; i++) {
+        var slug = marks[i].dataset.mirrBrand || '';
+        var brand = Object.prototype.hasOwnProperty.call(data, slug) ? data[slug] : null;
+        if (!brand) { why('brand "' + slug + '" is not on Mirr.'); continue; }
+        if (location.origin !== BASE && (brand.embed_origins || []).indexOf(location.origin) === -1) {
+          why(location.origin + ' is not an approved website for "' + slug + '".'); continue;
+        }
+        var id = resolve(brand, marks[i].dataset.mirrProduct);
+        if (!id) { why('product "' + marks[i].dataset.mirrProduct + '" is not on Mirr.'); continue; }
+        inject(marks[i], slug, id);
+      }
+    }).catch(function () { why('could not load the product list.'); });
   });
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
   else init();

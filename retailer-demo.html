@@ -116,11 +116,10 @@ The garment and try-on below are real — they come from Mirr's demo storefront.
   var mark = document.querySelector('[data-mirr-product]');
   var img = document.getElementById('p-img');
   if (!mark || !img) return;
-  var slug = function (s) { return String(s).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, ''); };
   fetch('/brands.json').then(function (r) { return r.json(); }).then(function (data) {
     var brand = data[mark.getAttribute('data-mirr-brand')] || {};
-    var want = slug(mark.getAttribute('data-mirr-product') || '');
-    var p = (brand.products || []).filter(function (x) { return slug(x.name) === want; })[0];
+    var want = mark.getAttribute('data-mirr-product');
+    var p = (brand.products || []).filter(function (x) { return x.id === want; })[0];
     if (!p) return;
     img.onerror = function () { this.onerror = null; if (p.fallback_svg) this.src = p.fallback_svg; };
     img.src = p.image;

@@ -22,6 +22,7 @@
     "products": [
       {
         "cat": "TOPS",
+        "id": "forest-compression-tee",
         "name": "Forest Compression Tee",
         "buy_url": "https://example.com/products/forest-compression-tee",
         "price": "$54.99",
@@ -48,6 +49,7 @@
       },
       {
         "cat": "BOTTOMS",
+        "id": "apex-training-shorts",
         "name": "Apex Training Shorts",
         "buy_url": "https://example.com/products/apex-training-shorts",
         "price": "$44.99",
@@ -74,6 +76,7 @@
       },
       {
         "cat": "OUTERWEAR",
+        "id": "rust-zip-up-jacket",
         "name": "Rust Zip-Up Jacket",
         "buy_url": "https://example.com/products/rust-zip-up-jacket",
         "price": "$79.99",
@@ -100,6 +103,7 @@
       },
       {
         "cat": "TOPS",
+        "id": "sculpt-sports-bra",
         "name": "Sculpt Sports Bra",
         "buy_url": "https://example.com/products/sculpt-sports-bra",
         "price": "$49.99",

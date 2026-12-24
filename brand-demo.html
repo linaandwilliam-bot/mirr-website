@@ -589,7 +589,9 @@ input,textarea,select{font-size:16px !important}
    retailer's overlay iframe via /mirr-embed.js. PROTOTYPE surface. Every
    rule is scoped under body.embed-mode so the normal page is untouched. == */
 .embed-powered{display:none}
-body.embed-mode .mbar{display:none}
+/* Sprint 110: framed by another page → nothing shows until that website is approved */
+body.embed-wait #page-list,body.embed-wait #page-detail{visibility:hidden}
+body.embed-mode .mbar,body.embed-mode .brand-note{display:none}
 body.embed-mode .dpage-nav{top:0}
 body.embed-mode .dbk{display:none}
 body.embed-mode .sf-link{display:none}
@@ -696,7 +698,7 @@ body.embed-mode .embed-powered:hover{color:var(--sky-text)}
 
     <div class="mexw" id="mexw">
       <div class="mexh">
-        <div><div class="mext">MIRROR IT + FIT CHECK</div><div class="mexs">See it on you. Know it fits.</div></div>
+        <div><div class="mext">MIRROR IT + FIT CHECK</div><div class="mexs">See it on you. Check your size.</div></div>
         <div class="mexb">3 STEPS</div>
       </div>
 
@@ -793,7 +795,7 @@ body.embed-mode .embed-powered:hover{color:var(--sky-text)}
         <div id="result-state" style="display:none">
 
           <!-- DEMO DISCLAIMER FOR BRANDS -->
-          <div style="background:rgba(212,168,152,.08);border:.5px solid rgba(212,168,152,.3);border-radius:6px;padding:10px 12px;margin-bottom:14px;font-size:11px;color:var(--rose-dark);line-height:1.6">
+          <div class="brand-note" style="background:rgba(212,168,152,.08);border:.5px solid rgba(212,168,152,.3);border-radius:6px;padding:10px 12px;margin-bottom:14px;font-size:11px;color:var(--rose-dark);line-height:1.6">
             <strong style="color:var(--ink)">Note for brands:</strong> this demo uses stock lifestyle photos as garment references. Your own flat-lay product photos (garment on plain background, no model) will produce a noticeably cleaner result for your real customers.
           </div>
 
@@ -1062,6 +1064,17 @@ async function initBrand() {
   const slug = params.get('brand') || 'apex-active';
   const res = await fetch('/brands.json');
   const data = await res.json();
+  // Sprint 110: inside a frame, no fallback brand and no try-on unless the
+  // hosting website is approved for this one. PRODS stays empty otherwise, so
+  // there is nothing on the page that could spend a try-on credit.
+  if (FRAMED) {
+    const host = await embedHostOrigin();
+    if (!embedAllowed(host, Object.prototype.hasOwnProperty.call(data, slug) ? data[slug] : null)) {
+      embedRefuse();
+      return;
+    }
+    document.body.classList.remove('embed-wait');
+  }
   const brand = data[slug] || data['apex-active'];
   if (!brand || !Array.isArray(brand.products)) {
     throw new Error('no usable brand entry for "' + slug + '"');
@@ -1069,7 +1082,7 @@ async function initBrand() {
   currentBrand = brand;
 
   PRODS = brand.products.map(function(p) {
-    return { cat: p.cat, name: p.name, price: p.price, old: p.old, desc: p.desc, scores: p.scores, tryon_cat: p.tryon_cat, image: p.image, buy_url: p.buy_url, dims: p.dims, fit: p.fit, sample_size: p.sample_size, sizes: p.sizes };
+    return { id: p.id, cat: p.cat, name: p.name, price: p.price, old: p.old, desc: p.desc, scores: p.scores, tryon_cat: p.tryon_cat, image: p.image, buy_url: p.buy_url, dims: p.dims, fit: p.fit, sample_size: p.sample_size, sizes: p.sizes };
   });
   REAL_IMGS = brand.products.map(function(p) { return p.image; });
   SVG_IMGS = brand.products.map(function(p) { return p.fallback_svg; });
@@ -1117,6 +1130,7 @@ async function initBrand() {
     // brands.json failed to load, parse, or contained no usable entry.
     // One clear failure state — initBrand runs once, nothing retries or
     // re-fetches, so this can never loop. Reported through the Sprint 28 net.
+    document.body.classList.remove('embed-wait');
     reportClientError('storefront data failed: ' + (err && err.message ? err.message : String(err)), 'initBrand', null);
     document.getElementById('page-list').style.display = 'none';
     document.getElementById('page-detail').style.display = 'none';
@@ -1130,6 +1144,59 @@ async function initBrand() {
 // no behaviour change anywhere on this page.
 var EMBED = false;
 try { EMBED = new URLSearchParams(window.location.search).get('embed') === '1'; } catch (e) {}
+
+// ── Sprint 110: which website is framing us, and may it? ──
+// Applies to ANY framing of this page, with or without ?embed=1, so leaving
+// the parameter off is no way round it. This runs on Mirr's origin, so the
+// hosting page can't alter it, and the try-on worker refuses browser calls
+// from every other origin. (A script outside a browser can still forge an
+// Origin header; the worker's hourly and daily limits are the cap on that.)
+var FRAMED = true;
+try { FRAMED = window.top !== window.self; } catch (e) { /* unreadable means framed */ }
+if (FRAMED) document.body.classList.add('embed-wait');
+var embedHost = null;
+
+// Resolves to the parent page's origin, or null if it never answers. The
+// value is ev.origin, stamped by the browser: a page cannot fake it.
+function embedHostOrigin() {
+  return new Promise(function (resolve) {
+    var tries = 0, timer = null;
+    function done(v) {
+      clearInterval(timer);
+      window.removeEventListener('message', onMsg);
+      embedHost = v;
+      resolve(v);
+    }
+    function onMsg(ev) {
+      if (ev.source === window.parent && ev.data && ev.data.type === 'mirr-embed:host') done(ev.origin);
+    }
+    function ask() {
+      if (tries++ >= 12) return done(null);
+      window.parent.postMessage({ type: 'mirr-embed:ready' }, '*'); // carries no data
+    }
+    window.addEventListener('message', onMsg);
+    timer = setInterval(ask, 250);
+    ask();
+  });
+}
+
+// Mirr's own pages may always frame it (retailer-demo.html); anyone else must
+// be listed, exactly, in the brand's embed_origins in brands.json.
+function embedAllowed(host, brand) {
+  if (!host || !brand) return false;
+  return host === window.location.origin || (brand.embed_origins || []).indexOf(host) !== -1;
+}
+
+function embedRefuse() {
+  document.getElementById('page-list').style.display = 'none';
+  document.getElementById('page-detail').style.display = 'none';
+  var box = document.getElementById('store-fallback');
+  box.querySelector('.sf-title').textContent = "Try-on isn't set up on this website.";
+  box.querySelector('.sf-body').textContent = 'You can still try clothes on at trymirr.com.';
+  box.querySelector('.sf-link').style.display = 'none';
+  box.classList.add('show');
+}
+
 if (EMBED) {
   document.body.classList.add('embed-mode');
   // An embed render is an iframe fragment, never a canonical page — keep it
@@ -1146,28 +1213,21 @@ if (EMBED) {
   // the overlay and does the closing.
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') {
-      // TODO(Sprint 101): targetOrigin is '*' because real retailer origins
-      // don't exist yet. Open question: how does a retailer register the
-      // origins their embed runs on? Restrict this when that answer exists.
-      try { window.parent.postMessage({ type: 'mirr-embed:close' }, '*'); } catch (err) {}
+      // Only to the website that answered the handshake (Sprint 110).
+      if (embedHost) try { window.parent.postMessage({ type: 'mirr-embed:close' }, embedHost); } catch (err) {}
     }
   });
 }
 
-// Sprint 101: deep-link the embed straight to its product. Product ids are
-// name-slugs ("Forest Compression Tee" → "forest-compression-tee").
-// TODO(Sprint 101): there is no stable product-id registry — a real retailer
-// integration needs an agreed identifier (SKU? a Mirr-assigned id?). Open
-// question, deliberately left unanswered in Phase 1.
-function embedSlug(name) {
-  return String(name).toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '');
-}
+// Sprint 101/110: deep-link the embed straight to its product by its permanent
+// `id` in brands.json. mirr-embed.js has already turned the store's own code
+// into that id.
 function embedOpenProduct(params) {
-  var want = embedSlug(params.get('product') || '');
+  var want = params.get('product') || '';
   var idx = -1;
   if (want) {
     for (var i = 0; i < PRODS.length; i++) {
-      if (embedSlug(PRODS[i].name) === want) { idx = i; break; }
+      if (PRODS[i].id === want) { idx = i; break; }
     }
   }
   // Unknown or missing product: stay on the storefront list — never guess

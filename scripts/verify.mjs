@@ -273,6 +273,35 @@ const TITLE_BRAND_EXEMPT = new Set(['new-brand.html', 'submissions-review.html']
       } else if (!b.products.some((p) => p && p.name && p.price)) {
         fail(`brands.json: "${slug}" needs at least one product with both name and price`);
       }
+      // Plugin identity (Sprint 110). `id` is permanent and links a store's
+      // page to this product; store_ids are the store's own codes for it. Any
+      // one code must point at exactly one product, whatever its case.
+      const codes = new Map();
+      for (const p of Array.isArray(b.products) ? b.products : []) {
+        if (!p) continue;
+        const label = `brands.json: "${slug}" product "${p.name || '(unnamed)'}"`;
+        if (typeof p.id !== 'string' || !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(p.id)) {
+          fail(`${label} needs an id of lowercase letters, digits and single hyphens (got ${JSON.stringify(p.id)})`);
+        }
+        if (p.store_ids != null && (!Array.isArray(p.store_ids) || p.store_ids.some((c) => typeof c !== 'string' || !c.trim()))) {
+          fail(`${label} store_ids must be an array of non-empty strings`);
+          continue;
+        }
+        for (const c of [p.id, ...(p.store_ids || [])]) {
+          const key = String(c).trim().toLowerCase();
+          if (codes.has(key)) fail(`${label} code "${c}" is already used by "${codes.get(key)}"`);
+          codes.set(key, p.name);
+        }
+      }
+      // Websites allowed to run the plugin for this brand: exact https origins.
+      if (b.embed_origins != null) {
+        if (!Array.isArray(b.embed_origins)) fail(`brands.json: "${slug}" embed_origins must be an array`);
+        else for (const o of b.embed_origins) {
+          let ok = false;
+          try { const u = new URL(o); ok = u.protocol === 'https:' && u.origin === o; } catch { /* not a URL */ }
+          if (!ok) fail(`brands.json: "${slug}" embed_origins entry ${JSON.stringify(o)} must look exactly like "https://www.example.com" (https, lowercase, no path or trailing slash)`);
+        }
+      }
       // Fit-engine fields (Sprint 50) — all optional, but must be well-formed
       // when present: the engine trusts these numbers without re-validating.
       for (const p of Array.isArray(b.products) ? b.products : []) {
