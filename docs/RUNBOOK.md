@@ -300,7 +300,7 @@ Still open:
      GET (line 112) and PUT (line 152) inside the submit path — there
      is no mail-service call anywhere.
    - The header comment (lines 4–8) states it outright: "There is no
-     automated email or dashboard yet — William/Lina move a submission
+     automated email or dashboard yet — the founders move a submission
      through those states by hand-editing submissions.json."
    Consequences, unchanged and now permanent-until-a-worker-decision:
    the go-live email is manual (first-brand checklist step 13), and

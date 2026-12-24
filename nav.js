@@ -28,14 +28,12 @@
     home: '<nav><div class="nav-inner">' + LOGO +
       '<div class="nav-mid">' +
         '<a href="#how" class="nav-link">How it works</a>' +
-        '<a href="#brands" class="nav-link">For brands</a>' +
-        '<a href="#fitting" class="nav-link">Fitting room</a>' +
-        '<a href="#faq" class="nav-link">FAQ</a>' +
+        '<a href="#why" class="nav-link">Why Mirr</a>' +
+        '<a href="#story" class="nav-link">Our story</a>' +
+        '<a href="/for-brands" class="nav-link">For brands</a>' +
       '</div>' +
       '<div class="nav-end">' +
-        '<a href="/brand-demo" class="nav-link">Live demo</a>' +
-        '<a href="/submit-products" class="nav-link">Submit products</a>' +
-        '<a href="/list-your-brand" class="nav-cta">List your brand</a>' +
+        '<a href="/brand-demo" class="nav-cta">Try it on</a>' +
       '</div>' +
       '<button class="nav-burger" id="nav-burger" aria-label="Open menu"' +
         ' aria-expanded="false" onclick="toggleMobileNav()">' +

@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <meta name="color-scheme" content="light only">
 <title>For brands — Mirr</title>
-<meta name="description" content="What Mirr is, what we need from you, what it costs, and what happens next — the sixty-second answer for clothing brands considering virtual try-on.">
+<meta name="description" content="What Mirr is, what we need from you, what it costs, and what happens next — the short answer for clothing brands considering virtual try-on.">
 <link rel="canonical" href="https://www.trymirr.com/for-brands">
 <link rel="icon" type="image/png" href="/favicon.png">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mirr">
 <meta property="og:title" content="For brands — Mirr">
-<meta property="og:description" content="What Mirr is, what we need from you, what it costs, and what happens next — the sixty-second answer for clothing brands considering virtual try-on.">
+<meta property="og:description" content="What Mirr is, what we need from you, what it costs, and what happens next — the short answer for clothing brands considering virtual try-on.">
 <meta property="og:url" content="https://www.trymirr.com/for-brands">
 <meta property="og:image" content="https://www.trymirr.com/og-for-brands.png">
 <meta property="og:locale" content="en_AU">
@@ -128,6 +128,10 @@ footer{padding:32px 24px;text-align:center}
   .hero{padding:48px 20px 36px}
   .cost-row{flex-direction:column;gap:2px}
 }
+.qa{border-bottom:1px solid var(--line)}
+.qa summary{font-size:15px;font-weight:500;padding:16px 0;min-height:44px;cursor:pointer;color:var(--ink)}
+.qa summary::marker{color:var(--sky-text)}
+.qa p{font-size:14px;color:var(--ink2);line-height:1.85;padding:0 0 18px}
 /* Keyboard focus — visible outline for tab navigation (a11y) */
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
 
@@ -136,6 +140,78 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 .eyebrow,.s-label{font-size:11px !important}
 }
 </style>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "How do payments work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "From launch, a shopper pays through Mirr and Stripe handles the payment. Your share goes to your account and we keep the commission: 8% for founding brands, 12% after that. No invoices. We're still finalising payout timing and will confirm it before your first sale."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What product photos do I need?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Flat-lay photos work best: the garment laid flat on a plain surface, or on a hanger against a clean background, with nobody wearing it. We also need its measurements, because that's what the fit scores use."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Does listing on Mirr replace my own website?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Your own store stays exactly as it is. Mirr is an extra place to sell. We're also working on a version you can add to your own site."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Can I put Mirr on my own website?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Not yet. We're building it: a \"Try it on\" button on your product pages that opens Mirr without sending shoppers away from your store. We haven't set a date or a price. If you'd like it, get in touch and tell us what your store runs on."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How does shipping work?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "From launch, you ship straight to the customer. We send you the order details and address, and you fulfil it the way you would any other order."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "What about returns?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Returns are between you and the customer, under your own policy. If you refund an order, we reverse the commission on it. Mirr is built to reduce wrong-size returns. We don't promise a percentage, because we don't have our own results yet."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "How quickly can my products be listed?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "They go live within 3 business days of you sending photos and measurements, once we've checked them."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Is there a minimum number of products?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. You can start with one."
+      }
+    }
+  ]
+}
+</script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
@@ -148,7 +224,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 <div class="hero">
   <div class="eyebrow">FOR CLOTHING BRANDS</div>
   <h1 class="hero-title">Mirr is a marketplace where shoppers<br>see your clothes <em>on their own body</em> —<br>and check the fit — before they buy.</h1>
-  <p class="hero-sub">This page answers the questions you'd actually ask: what we need from you, what it costs, and what happens next. Ninety seconds, no pitch.</p>
+  <p class="hero-sub">This page answers the questions you'd actually ask: what we need from you, what it costs, and what happens next. No pitch.</p>
   <a href="/brand-demo" class="demo-link">SEE IT WORKING →</a>
   <div class="demo-note">A couple of minutes, no signup — a live storefront with the real try-on flow</div>
 </div>
@@ -254,6 +330,21 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
       <div class="next-text">Or read the <a href="/founding-brands">founding offer</a> and apply from there — same 3-business-day response either way.</div>
     </div>
   </div>
+</div>
+
+<div class="divider-wide"></div>
+
+<div class="section" id="questions">
+  <div class="s-label">COMMON QUESTIONS</div>
+  <p class="s-title">What brands ask us.</p>
+  <details class="qa"><summary>How do payments work?</summary><p>From launch, a shopper pays through Mirr and Stripe handles the payment. Your share goes to your account and we keep the commission: 8% for founding brands, 12% after that. No invoices. We're still finalising payout timing and will confirm it before your first sale.</p></details>
+  <details class="qa"><summary>What product photos do I need?</summary><p>Flat-lay photos work best: the garment laid flat on a plain surface, or on a hanger against a clean background, with nobody wearing it. We also need its measurements, because that's what the fit scores use.</p></details>
+  <details class="qa"><summary>Does listing on Mirr replace my own website?</summary><p>No. Your own store stays exactly as it is. Mirr is an extra place to sell. We're also working on a version you can add to your own site.</p></details>
+  <details class="qa"><summary>Can I put Mirr on my own website?</summary><p>Not yet. We're building it: a "Try it on" button on your product pages that opens Mirr without sending shoppers away from your store. We haven't set a date or a price. If you'd like it, get in touch and tell us what your store runs on.</p></details>
+  <details class="qa"><summary>How does shipping work?</summary><p>From launch, you ship straight to the customer. We send you the order details and address, and you fulfil it the way you would any other order.</p></details>
+  <details class="qa"><summary>What about returns?</summary><p>Returns are between you and the customer, under your own policy. If you refund an order, we reverse the commission on it. Mirr is built to reduce wrong-size returns. We don't promise a percentage, because we don't have our own results yet.</p></details>
+  <details class="qa"><summary>How quickly can my products be listed?</summary><p>They go live within 3 business days of you sending photos and measurements, once we've checked them.</p></details>
+  <details class="qa"><summary>Is there a minimum number of products?</summary><p>No. You can start with one.</p></details>
 </div>
 
 <div class="cta-section">

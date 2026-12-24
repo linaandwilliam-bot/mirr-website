@@ -27,7 +27,7 @@ aloud to the brand's face, cut it.
 >
 > Hi [name],
 >
-> I'm William — my partner Lina and I built Mirr, a small Australian
+> I'm William — my partner and I built Mirr, a small Australian
 > marketplace where a shopper sees your actual garment on their own body,
 > and checks the fit against its real measurements, before they buy.
 > It's pre-launch, but the try-on is real and you can watch it work in

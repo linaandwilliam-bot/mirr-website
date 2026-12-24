@@ -12,14 +12,14 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Mirr">
 <meta property="og:title" content="Mirr — Try it on before you buy it">
-<meta property="og:description" content="Mirr is the virtual try-on marketplace. Customers see exactly how clothing fits their body before they buy.">
+<meta property="og:description" content="See clothes on your own body and check your size against the garment's real measurements, before you buy.">
 <meta property="og:url" content="https://www.trymirr.com/">
 <meta property="og:image" content="https://www.trymirr.com/og-image.png">
 <meta property="og:locale" content="en_AU">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="description" content="Mirr is the virtual try-on marketplace. Customers see exactly how clothing fits their body before they buy.">
+<meta name="description" content="See clothes on your own body and check your size against the garment's real measurements, before you buy.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=Inter:wght@300;400;500;600&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
@@ -38,10 +38,6 @@ html{color-scheme:light only}
 html:focus-within{scroll-behavior:smooth}
 body{background:var(--page);color:var(--ink);font-family:var(--font-sans);font-weight:300;overflow-x:hidden;line-height:1.55}
 @media(prefers-color-scheme:dark){html{background:var(--page) !important;color:var(--ink) !important}body{background:var(--page) !important;color:var(--ink) !important}}
-
-/* ── ANNOUNCEMENT ── */
-.band{background:var(--sky-text);color:var(--white);text-align:center;padding:11px 24px;font-family:var(--font-sans);font-size:11px;letter-spacing:.12em;font-weight:400}
-.band em{color:var(--white);font-style:normal;font-weight:600}
 
 /* ── NAV ── */
 nav{position:sticky;top:0;z-index:200;background:rgba(253,252,250,.96);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
@@ -70,493 +66,70 @@ nav{position:sticky;top:0;z-index:200;background:rgba(253,252,250,.96);-webkit-b
   .nav-burger{display:flex}
 }
 
+/* White on --sky is too faint for small text; the darker sky passes. */
+nav .nav-cta,.nav-mobile-panel a.nav-mobile-cta{background:var(--sky-text);font-weight:500}
+nav .nav-cta:hover{background:var(--ink2)}
+
 /* ── HERO ── */
-.hero{display:grid;grid-template-columns:1fr 1fr;min-height:90vh;border-bottom:1px solid var(--line)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);min-height:min(88vh,820px);border-bottom:1px solid var(--line)}
+.hero-left{display:flex;flex-direction:column;justify-content:center;padding:64px 56px}
+.hero-h1{font-family:var(--font-serif);font-size:clamp(38px,4.3vw,62px);font-weight:500;line-height:1.1;letter-spacing:-.01em;margin-bottom:24px;text-wrap:balance}
+.hero-h1 em{display:block;color:var(--sky-text)}
+.hero-body{font-size:17px;color:var(--ink2);line-height:1.7;max-width:440px;margin-bottom:32px}
+.hero-actions{display:flex;align-items:center;gap:12px 24px;flex-wrap:wrap}
+.btn{font-family:var(--font-sans);font-size:15px;font-weight:500;color:var(--white);background:var(--sky-text);padding:15px 28px;border-radius:4px;text-decoration:none;display:inline-block;transition:background .2s}
+.btn:hover{background:var(--ink2)}
+.link{font-size:15px;font-weight:400;color:var(--sky-text);text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px;padding:12px 0;display:inline-block}
+.link:hover{color:var(--ink)}
+.hero-small{font-size:13px;color:var(--ink3);margin-top:16px}
 
-.hero-left{display:flex;flex-direction:column;justify-content:space-between;padding:64px 56px 48px;position:relative}
-.hero-left-top{}
-.hero-eyebrow{font-size:10px;letter-spacing:.28em;color:var(--ink4);margin-bottom:40px;display:flex;align-items:center;gap:10px}
-.hero-eyebrow::before{content:'';width:28px;height:.5px;background:var(--sky)}
-.hero-h1{font-family:var(--font-serif);font-size:clamp(32px,4.5vw,64px);font-weight:500;line-height:1.1;letter-spacing:-.01em;color:var(--ink);margin-bottom:16px}
-.hero-h1 em{font-style:italic;color:var(--ink2)}
-/* Sprint 99: the hero h1 wrapper is style-neutral — the wordmark span owns
-   every visible property, the h1 exists for search and the a11y outline. */
-.hero-h1-wrap{margin:0;padding:0;font-size:inherit;font-weight:inherit;line-height:inherit;letter-spacing:normal}
-.visually-hidden{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
-.hero-wordmark{font-family:var(--font-mono);font-size:clamp(48px,7vw,96px);font-weight:500;letter-spacing:.06em;line-height:1;color:var(--ink);display:block;margin-bottom:32px}
-.hero-wordmark .flip{display:inline-block;transform:scaleX(-1);color:var(--sky)}
-.hero-tagline{font-family:var(--font-serif);font-style:italic;font-weight:400;font-size:clamp(16px,1.8vw,22px);color:var(--ink3);margin-bottom:40px;letter-spacing:.02em}
-.hero-body{font-size:14px;color:var(--ink3);line-height:1.85;max-width:380px;margin-bottom:48px}
-.hero-actions{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
-.btn-dark{font-family:var(--font-sans);font-size:12px;letter-spacing:.1em;font-weight:500;color:var(--white);background:var(--sky-text);border:none;padding:14px 36px;cursor:pointer;text-decoration:none;transition:background .2s;display:inline-block}
-.btn-dark:hover{background:var(--sky)}
-.btn-soft{font-family:var(--font-sans);font-size:12px;letter-spacing:.1em;font-weight:500;color:var(--ink);background:transparent;border:1px solid var(--line);padding:13px 36px;cursor:pointer;text-decoration:none;transition:border-color .2s;display:inline-block}
-.btn-soft:hover{border-color:var(--ink3)}
-.hero-left-bottom{padding-top:32px;border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
-.hero-stat{text-align:center}
-.hero-stat-num{font-family:var(--font-serif);font-size:28px;font-weight:500;color:var(--sky-text);line-height:1;margin-bottom:2px}
-.hero-stat-label{font-size:9px;letter-spacing:.14em;color:var(--ink4);line-height:1.4}
-.hero-stat-source{font-size:9px;color:var(--ink4);margin-top:12px;line-height:1.5}
+/* ── SECTIONS ── */
+.sec{padding:96px 48px;border-bottom:1px solid var(--line)}
+.sec.tint{background:var(--paper)}
+.in{max-width:1080px;margin:0 auto}
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:72px;align-items:center}
+.h2{font-family:var(--font-serif);font-size:clamp(30px,3.4vw,44px);font-weight:500;line-height:1.18;letter-spacing:-.01em;text-wrap:balance}
+.p{font-size:17px;color:var(--ink2);line-height:1.75;margin-top:20px;max-width:560px}
+.tees{width:100%;max-width:460px;height:auto;display:block;margin:0 auto}
+.fig-note{font-size:13px;color:var(--ink3);text-align:center;margin-top:14px}
 
-/* Hero right — full-bleed garment image */
+.steps{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px;margin-top:48px}
+.step{border-top:1px solid var(--sky);padding-top:22px}
+.step-n{font-family:var(--font-mono);font-size:14px;color:var(--sky-text)}
+.h3{font-family:var(--font-serif);font-size:23px;font-weight:500;line-height:1.3;margin:8px 0 10px}
+.step p{font-size:15px;color:var(--ink2);line-height:1.75}
+.step p a{color:var(--sky-text)}
 
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:44px}
+.side{background:var(--white);border:1px solid var(--line);border-radius:10px;padding:36px;display:flex;flex-direction:column;align-items:flex-start}
+.side .h3{font-size:27px;margin:0 0 8px}
+.side ul{list-style:none;width:100%;margin-bottom:20px}
+.side li{font-size:16px;color:var(--ink2);line-height:1.6;padding:16px 0;border-bottom:1px solid var(--line)}
+.side li:last-child{border-bottom:none}
+.side .link{margin-top:auto}
 
+.story .p{font-size:19px}
 
-.hero-img-overlay{position:absolute;inset:0;background:linear-gradient(to top,rgba(253,252,250,.35) 0%,transparent 40%)}
-.hero-img-tag{position:absolute;bottom:28px;left:28px;background:rgba(253,252,250,.92);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);padding:12px 16px;border:1px solid var(--line)}
-.hero-img-tag-label{font-size:9px;letter-spacing:.2em;color:var(--ink3);margin-bottom:4px}
-.hero-img-tag-name{font-family:var(--font-serif);font-size:14px;color:var(--ink);margin-bottom:2px}
-.hero-img-tag-price{font-size:12px;color:var(--ink3)}
-.hero-mirror-btn{position:absolute;bottom:28px;right:28px;background:var(--sky);color:var(--white);font-family:var(--font-mono);font-size:10px;letter-spacing:.12em;padding:10px 16px;display:flex;align-items:center;gap:7px;cursor:pointer;border:none}
-.mirror-dot{width:5px;height:5px;background:var(--white);border-radius:50%;animation:blk 2s infinite}
-@keyframes blk{0%,100%{opacity:1}50%{opacity:.3}}
-
-/* ── MARQUEE ── */
-.marquee{overflow:hidden;border-bottom:1px solid var(--line);background:var(--paper)}
-.marquee-inner{display:flex;animation:mq 28s linear infinite;width:max-content;padding:13px 0}
-.marquee-item{display:flex;align-items:center;gap:28px;padding:0 28px;font-size:10px;letter-spacing:.22em;color:var(--ink4);white-space:nowrap}
-.marquee-sep{color:var(--rose)}
-@keyframes mq{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-
-/* ── STATS ── */
-.stats{display:grid;grid-template-columns:repeat(3,1fr);border-bottom:1px solid var(--line)}
-.stat-cell{padding:52px 48px;border-right:1px solid var(--line);position:relative;overflow:hidden;transition:background .3s}
-.stat-cell:last-child{border-right:none}
-.stat-cell:hover{background:var(--paper)}
-.stat-num{font-family:var(--font-serif);font-size:clamp(48px,5vw,72px);font-weight:500;color:var(--sky-text);line-height:1;margin-bottom:10px}
-.stat-desc{font-size:11px;letter-spacing:.1em;color:var(--ink4);line-height:1.6;max-width:200px}
-.stat-note{font-family:var(--font-serif);font-style:italic;font-size:13px;color:var(--ink3);margin-top:8px}
-
-/* ── TRUST ── */
-.trust{background:var(--paper);border-bottom:1px solid var(--line);padding:20px 48px;display:flex;align-items:center;justify-content:center;gap:48px;flex-wrap:wrap}
-.trust-pill{font-size:11px;letter-spacing:.1em;color:var(--ink3);display:flex;align-items:center;gap:8px}
-.trust-pill::before{content:'';width:4px;height:4px;background:var(--sky);border-radius:50%;flex:none}
-
-/* CATEGORY RETURN RATES */
-.cat-returns{padding:64px 48px;border-bottom:1px solid var(--line)}
-.cat-returns-head{max-width:560px;margin-bottom:40px}
-.cat-returns-title{font-family:var(--font-serif);font-size:clamp(26px,3vw,34px);font-weight:500;color:var(--ink);margin:10px 0 12px;line-height:1.25}
-.cat-returns-sub{font-size:15px;color:var(--ink3);line-height:1.6}
-.cat-returns-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line)}
-.cat-return-cell{background:var(--white);padding:32px 28px;transition:background .3s}
-.cat-return-cell:hover{background:var(--paper)}
-.cat-return-num{font-family:var(--font-serif);font-size:clamp(36px,4vw,52px);font-weight:500;color:var(--sky-text);line-height:1;margin-bottom:8px}
-.cat-return-name{font-size:11px;letter-spacing:.14em;color:var(--ink);font-weight:600;margin-bottom:10px}
-.cat-return-why{font-size:13px;color:var(--ink3);line-height:1.55}
-.cat-returns-source{font-size:11px;color:var(--ink4);margin-top:18px;line-height:1.5}
-@media(max-width:860px){
-  .cat-returns{padding:48px 24px}
-  .cat-returns-grid{grid-template-columns:1fr;border:none}
-  .cat-return-cell{border-bottom:1px solid var(--line)}
-  .cat-return-cell:last-child{border-bottom:none}
-}
-
-/* ── SECTION UTIL ── */
-.section-eyebrow{font-size:10px;letter-spacing:.26em;color:var(--ink4);margin-bottom:20px;display:flex;align-items:center;gap:10px}
-.section-eyebrow::before{content:'';width:20px;height:.5px;background:var(--sky)}
-.section-h2{font-family:var(--font-serif);font-size:clamp(26px,3.5vw,48px);font-weight:500;line-height:1.15;letter-spacing:-.01em;color:var(--ink);margin-bottom:0}
-.section-h2 em{font-style:italic;color:var(--ink2)}
-.section-h2 .sky{color:var(--sky)}
-.section-body{font-size:14px;color:var(--ink3);line-height:1.85;max-width:480px;margin-top:18px}
-
-/* ── HOW IT WORKS ── */
-.how{padding:88px 48px;border-bottom:1px solid var(--line)}
-.how-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-top:52px}
-.how-step{background:var(--page);padding:40px 28px;transition:background .3s}
-.how-step:hover{background:var(--paper)}
-.how-step-num{font-family:var(--font-serif);font-size:52px;font-weight:400;color:var(--line);line-height:1;margin-bottom:24px}
-.how-step-tag{font-size:9px;letter-spacing:.2em;color:var(--sky);margin-bottom:10px}
-.how-step-title{font-size:15px;font-weight:500;color:var(--ink);margin-bottom:10px;line-height:1.3}
-.how-step-desc{font-size:13px;color:var(--ink3);line-height:1.8}
-
-/* ── PRODUCT GRID ── */
-.products{padding:88px 48px;border-bottom:1px solid var(--line)}
-.products-header{display:flex;align-items:baseline;justify-content:space-between;margin-bottom:36px}
-.products-title{font-family:var(--font-serif);font-size:22px;font-weight:500;color:var(--ink)}
-.products-sub{font-family:var(--font-serif);font-style:italic;font-size:14px;color:var(--ink4)}
-.product-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line)}
-.product-card{background:var(--page);overflow:hidden;position:relative}
-.product-img-wrap{position:relative;overflow:hidden;background:var(--cream);aspect-ratio:3/4}
-.product-img-wrap img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.16,1,.3,1)}
-.product-card:hover .product-img-wrap img{transform:scale(1.05)}
-.product-tag{position:absolute;top:14px;left:14px;background:var(--sky);color:var(--white);font-size:9px;letter-spacing:.12em;padding:4px 8px}
-.product-mirror-pill{position:absolute;bottom:0;left:0;right:0;background:rgba(253,252,250,.95);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);padding:12px 14px;display:flex;align-items:center;justify-content:space-between;transform:translateY(100%);transition:transform .32s cubic-bezier(.16,1,.3,1)}
-.product-card:hover .product-mirror-pill{transform:translateY(0)}
-.mirror-pill-label{font-family:var(--font-mono);font-size:10px;letter-spacing:.1em;color:var(--sky)}
-.mirror-pill-arrow{color:var(--sky);font-size:14px}
-.product-info{padding:14px 16px 20px}
-.product-cat{font-size:9px;letter-spacing:.16em;color:var(--ink4);margin-bottom:5px}
-.product-name{font-size:13px;color:var(--ink);margin-bottom:4px;font-weight:400}
-.product-price{font-size:13px;color:var(--ink2)}
-
-/* ── MODEL ── */
-.model{padding:88px 48px;background:var(--paper);border-bottom:1px solid var(--line)}
-.model-layout{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
-.model-card{background:var(--white);border:1px solid var(--line);margin-top:36px}
-.model-card-head{padding:20px 28px;border-bottom:1px solid var(--line);font-size:9px;letter-spacing:.22em;color:var(--ink4)}
-.model-row{display:flex;justify-content:space-between;align-items:center;padding:14px 28px;border-bottom:1px solid var(--line2);font-size:13px}
-.model-row:last-child{border-bottom:none}
-.model-k{color:var(--ink3)}.model-v{color:var(--ink);font-weight:400}
-.model-tip{display:inline-block;margin-left:4px;color:var(--ink4);cursor:help;font-size:11px;border:1px solid var(--ink4);border-radius:50%;width:14px;height:14px;line-height:13px;text-align:center}
-.model-tip:hover{color:var(--sky);border-color:var(--sky)}
-.model-v.sky{color:var(--sky-text);font-weight:500}
-.model-note{margin:20px 28px;padding:16px 18px;background:var(--sky-bg);border-left:2px solid var(--sky);font-size:12px;color:var(--ink3);line-height:1.8;font-style:italic}
-.model-right{display:flex;flex-direction:column;gap:1px}
-.model-stat{background:var(--white);border:1px solid var(--line);padding:28px;margin-bottom:1px;transition:background .3s}
-.model-stat:hover{background:var(--page)}
-.model-stat-num{font-family:var(--font-serif);font-size:44px;font-weight:500;color:var(--sky);line-height:1;margin-bottom:6px}
-.model-stat-label{font-size:10px;letter-spacing:.12em;color:var(--ink4);line-height:1.5}
-.model-grid2{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);margin-bottom:1px}
-.model-promise{background:var(--sky-bg);border:1px solid var(--sky-brd);padding:28px}
-.model-promise-title{font-family:var(--font-serif);font-size:16px;font-weight:500;color:var(--ink);margin-bottom:8px}
-.model-promise-body{font-size:13px;color:var(--ink3);line-height:1.8}
-
-/* ── BRANDS ── */
-.brands{padding:88px 48px;border-bottom:1px solid var(--line)}
-.brands-layout{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start;margin-top:52px}
-.process-step{display:grid;grid-template-columns:44px 1fr;margin-bottom:0}
-.ps-line{display:flex;flex-direction:column;align-items:center;padding-top:3px}
-.ps-num{font-family:var(--font-serif);font-size:13px;color:var(--ink4);font-weight:400;flex:none}
-.ps-conn{flex:1;width:1px;background:var(--line);margin:6px 0;min-height:36px}
-.ps-body{padding:0 0 44px 20px}
-.ps-tag{font-size:9px;letter-spacing:.2em;color:var(--sky);margin-bottom:8px}
-.ps-title{font-size:15px;font-weight:500;color:var(--ink);margin-bottom:8px;line-height:1.3}
-.ps-desc{font-size:13px;color:var(--ink3);line-height:1.85}
-.perks-box{background:var(--white);border:1px solid var(--line)}
-.perks-head{padding:22px 26px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between}
-.perks-head-title{font-size:10px;letter-spacing:.18em;color:var(--ink4)}
-.perks-founding{background:var(--sky);color:var(--white);font-size:9px;letter-spacing:.1em;padding:4px 10px}
-.perk{display:flex;align-items:flex-start;gap:12px;padding:14px 26px;border-bottom:1px solid var(--line2);font-size:13px;color:var(--ink3);line-height:1.7;transition:background .2s}
-.perk:last-child{border-bottom:none}
-.perk:hover{background:var(--paper)}
-.perk-dot{color:var(--sky);flex:none;margin-top:2px;font-size:10px}
-.perks-footer{padding:22px 26px;border-top:1px solid var(--line)}
-
-/* ── FITTING ROOM ── */
-.fitting{padding:88px 48px;background:var(--paper);border-bottom:1px solid var(--line)}
-.fitting-layout{display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:center}
-.fitting-points{margin-top:28px;display:flex;flex-direction:column;gap:12px}
-.fitting-point{display:flex;align-items:center;gap:12px;font-size:13px;color:var(--ink3)}
-.fitting-dash{width:18px;height:.5px;background:var(--sky);flex:none}
-.fitting-card{background:var(--white);border:1px solid var(--line)}
-.fitting-card-head{padding:14px 22px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}
-.fitting-card-title{font-size:9px;letter-spacing:.2em;color:var(--ink4)}
-.fitting-card-live{display:flex;align-items:center;gap:6px;font-size:9px;color:var(--sky)}
-.live-dot{width:5px;height:5px;background:var(--sky);border-radius:50%;animation:blk 2s infinite}
-.mrow{display:flex;align-items:center;justify-content:space-between;padding:12px 22px;border-bottom:1px solid var(--line2);font-size:13px;transition:background .2s}
-.mrow:last-child{border-bottom:none}
-.mrow:hover{background:var(--paper)}
-.mkey{color:var(--ink3)}
-.minput{background:var(--paper);border:1px solid var(--line);padding:6px 12px;font-family:var(--font-mono);font-size:12px;color:var(--ink);width:90px;text-align:right;outline:none;transition:border-color .2s}
-.minput:focus{border-color:var(--sky)}
-.fit-result-box{margin:14px 22px;border:1px solid var(--line);border-left:2px solid var(--sky)}
-.fit-result-head{padding:10px 14px;border-bottom:1px solid var(--line2);font-size:9px;letter-spacing:.14em;color:var(--ink4)}
-.fit-result-body{padding:14px}
-.fbar-row{display:flex;align-items:center;gap:10px;margin-bottom:10px;font-size:11px}
-.fbar-label{color:var(--ink3);width:62px}
-.fbar-track{flex:1;height:2px;background:var(--line);overflow:hidden}
-.fbar-fill{height:100%;background:var(--sky)}
-.fbar-pct{color:var(--sky-text);width:26px;text-align:right;font-family:var(--font-mono)}
-.fit-verdict{padding:0 14px 12px;font-size:11px;color:var(--ink3);font-style:italic;font-family:var(--font-serif)}
-
-/* ── FAQ ── */
-.faq{padding:88px 48px;border-bottom:1px solid var(--line)}
-.faq-layout{display:grid;grid-template-columns:1fr 1.6fr;gap:72px;align-items:start}
-.faq-left{position:sticky;top:80px}
-.faq-item{border-bottom:1px solid var(--line)}
-.faq-q{width:100%;background:none;border:none;display:flex;justify-content:space-between;align-items:center;padding:20px 0;font-family:var(--font-sans);font-size:14px;color:var(--ink);cursor:pointer;text-align:left;gap:20px;transition:color .2s;font-weight:400}
-.faq-q:hover{color:var(--ink3)}
-.faq-ic{width:18px;height:18px;border:1px solid var(--ink4);display:flex;align-items:center;justify-content:center;font-size:14px;color:var(--ink4);flex:none;transition:all .3s}
-.faq-item.op .faq-ic{border-color:var(--sky);color:var(--sky);transform:rotate(45deg)}
-.faq-a{font-size:13px;color:var(--ink3);line-height:1.9;max-height:0;overflow:hidden;transition:max-height .4s cubic-bezier(.16,1,.3,1),padding .3s}
-.faq-item.op .faq-a{max-height:300px;padding-bottom:20px}
-
-/* ── CTA ── */
-.cta{padding:120px 48px;text-align:center;background:var(--cream);position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
-.cta::before{content:'';position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:600px;height:400px;background:radial-gradient(ellipse,var(--sky-bg) 0%,transparent 65%);pointer-events:none}
-.cta-eyebrow{font-family:var(--font-serif);font-style:italic;font-size:18px;color:var(--ink3);margin-bottom:16px}
-.cta-h2{font-family:var(--font-serif);font-size:clamp(36px,5vw,72px);font-weight:500;line-height:1.05;letter-spacing:-.01em;color:var(--ink);margin-bottom:20px}
-.cta-h2 .wordmark{font-family:var(--font-mono);letter-spacing:.04em}
-.cta-h2 .flip{display:inline-block;transform:scaleX(-1);color:var(--sky)}
-.cta-h2 .sky{color:var(--sky)}
-.cta-sub{font-size:14px;color:var(--ink3);max-width:380px;margin:0 auto 44px;line-height:1.8}
-.cta-form{display:flex;justify-content:center;max-width:400px;margin:0 auto 12px;flex-wrap:wrap;gap:0}
-.cta-input{flex:1;min-width:200px;background:var(--white);border:1px solid var(--line);border-right:none;padding:14px 18px;font-family:var(--font-sans);font-size:13px;color:var(--ink);outline:none;transition:border-color .2s}
-.cta-input:focus{border-color:var(--sky)}
-.cta-input::placeholder{color:var(--ink4)}
-.cta-btn{background:var(--sky-text);color:var(--white);border:1px solid var(--sky-text);padding:14px 24px;font-family:var(--font-sans);font-size:11px;letter-spacing:.1em;font-weight:500;cursor:pointer;transition:background .2s;white-space:nowrap}
-.cta-btn:hover{background:var(--sky)}
-.cta-note{font-size:11px;color:var(--ink4);letter-spacing:.04em}
-
-/* ── SHOPPER WAITLIST ── */
-.wlist{padding:72px 48px;text-align:center;background:var(--page);border-bottom:1px solid var(--line)}
-.wlist-h{font-family:var(--font-serif);font-size:clamp(24px,3vw,34px);font-weight:500;color:var(--ink);margin-bottom:10px}
-.wlist-sub{font-size:13px;color:var(--ink3);max-width:420px;margin:0 auto 28px;line-height:1.8}
-.wlist-form{display:flex;justify-content:center;max-width:400px;margin:0 auto;flex-wrap:wrap;gap:0}
-.wlist-note{font-size:11px;color:var(--rose-text);margin-top:10px;min-height:1.2em}
-.wlist-done{display:none;font-family:var(--font-serif);font-style:italic;font-size:17px;color:var(--sky-text)}
-
-/* ── MIRR REWARDS (early-access capture — programme itself not live yet) ── */
-.rwd{padding:64px 48px;background:var(--paper);border-bottom:1px solid var(--line)}
-.rwd-card{max-width:520px;margin:0 auto;text-align:center;background:var(--white);border:1px solid var(--line);border-radius:10px;padding:36px 28px}
-.rwd-eyebrow{font-size:10px;letter-spacing:.22em;color:var(--sky-text);margin-bottom:12px;display:flex;align-items:center;justify-content:center;gap:10px}
-.rwd-eyebrow::before,.rwd-eyebrow::after{content:"";width:16px;height:.5px;background:var(--sky)}
-.rwd-h{font-family:var(--font-serif);font-size:clamp(22px,2.6vw,28px);font-weight:500;color:var(--ink);margin-bottom:10px}
-.rwd-sub{font-size:13px;color:var(--ink3);max-width:400px;margin:0 auto 24px;line-height:1.8}
-.rwd-form{display:flex;justify-content:center;max-width:380px;margin:0 auto;flex-wrap:wrap;gap:0}
-.rwd-note{display:none;font-size:11px;color:var(--rose-text);margin-top:10px}
-.rwd-done{display:none;font-family:var(--font-serif);font-style:italic;font-size:16px;color:var(--sky-text);margin-top:4px}
-
-/* ── FOOTER ── */
-footer{background:var(--paper);border-top:1px solid var(--line);padding:52px 48px 28px}
-.footer-top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;padding-bottom:40px;border-bottom:1px solid var(--line)}
-.footer-brand-logo{display:flex;align-items:baseline;text-decoration:none;margin-bottom:10px}
-.flogo-word{font-family:var(--font-mono);font-size:18px;font-weight:500;letter-spacing:3px;color:var(--ink)}
-.flogo-flip{display:inline-block;transform:scaleX(-1);color:var(--sky)}
-.footer-tagline{font-family:var(--font-serif);font-style:italic;font-size:13px;color:var(--ink4);margin-bottom:0}
-.footer-col-head{font-size:10px;letter-spacing:.2em;color:var(--ink4);margin-bottom:16px}
-.footer-links{display:flex;flex-direction:column;gap:10px}
-.footer-links a{font-size:13px;color:var(--ink3);text-decoration:none;transition:color .2s}
-.footer-links a:hover{color:var(--ink)}
-.footer-link-disabled{font-size:13px;color:var(--ink4);cursor:default}
-.footer-soon{font-size:11px;color:var(--ink4)}
-.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:20px;flex-wrap:wrap;gap:10px}
-.footer-copy{font-size:11px;color:var(--ink4)}
-.footer-legal{display:flex;gap:20px}
-.footer-legal a{font-size:11px;color:var(--ink4);text-decoration:none;transition:color .2s}
-.footer-legal a:hover{color:var(--ink)}
-
-/* ── REVEAL ── */
-.rv{opacity:0;transform:translateY(18px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
-.rv.vi{opacity:1;transform:none}
-.rvl{opacity:0;transform:translateX(-18px);transition:opacity .7s cubic-bezier(.16,1,.3,1),transform .7s cubic-bezier(.16,1,.3,1)}
-.rvl.vi{opacity:1;transform:none}
-
-/* ── RESPONSIVE ── */
-@media(max-width:960px){
-  .nav-inner{padding:0 24px}
-  .hero{grid-template-columns:1fr;min-height:auto}
-  .hero-left{padding:52px 24px 40px}
-  .hero-right{min-height:340px}
-  .stats{grid-template-columns:1fr}
-  .stat-cell{border-right:none;border-bottom:1px solid var(--line);padding:36px 24px}
-  .stat-cell:last-child{border-bottom:none}
-  .trust{padding:16px 24px;gap:20px}
-  .how,.products,.model,.brands,.fitting,.faq,.cta{padding:60px 24px}
-  .how-steps,.product-grid{grid-template-columns:1fr 1fr}
-  .model-layout,.brands-layout,.fitting-layout,.faq-layout{grid-template-columns:1fr;gap:40px}
-  .faq-left{position:static}
-  .footer-top{grid-template-columns:1fr 1fr;gap:28px}
-  footer{padding:40px 24px 24px}
-  .cta-form{flex-direction:column}
-  .cta-input{border-right:1px solid var(--line);border-bottom:none}
-  .model-grid2{grid-template-columns:1fr 1fr}
-}
-
-/* ── FORCE LIGHT MODE — overrides device dark mode completely ── */
-:root { color-scheme: light only; }
-@media (prefers-color-scheme: dark) {
-  :root { color-scheme: light only; }
-  html { background: var(--page) !important; color: var(--ink) !important; }
-  body { background: var(--page) !important; color: var(--ink) !important; }
-  .band { background: var(--sky-text) !important; color: var(--white) !important; }
-  nav, .nav-inner { background: rgba(253,252,250,0.96) !important; }
-  .nav-cta { background: var(--sky) !important; color: var(--white) !important; }
-  .nav-end a[href="/list-your-brand"] { background: var(--sky) !important; color: var(--white) !important; }
-  .nav-mobile-cta { background: var(--sky) !important; color: var(--white) !important; }
-  .btn-dark { background: var(--sky-text) !important; color: var(--white) !important; }
-  .btn-soft { background: transparent !important; color: var(--ink) !important; border-color: var(--line) !important; }
-  .perks-footer a { color: var(--white) !important; }
-  .perks-footer a[href="/brand-demo"] { background: var(--sky) !important; }
-  .perks-footer a.btn-dark { background: var(--sky-text) !important; }
-  .perks-footer a[href="/submit-products"] { background: transparent !important; color: var(--sky-text) !important; }
-  .logo-word, .nav-link, .faq-q { color: var(--ink) !important; }
-  .hero-left { background: var(--page) !important; color: var(--ink) !important; }
-  .hero-eyebrow { color: var(--ink4) !important; }
-  .hero-wordmark { color: var(--ink) !important; }
-  .hero-tagline { color: var(--ink3) !important; }
-  .hero-body { color: var(--ink3) !important; }
-  .hero-right { background: var(--cream) !important; }
-  .hero-img-tag { background: rgba(253,252,250,0.92) !important; color: var(--ink) !important; }
-  .marquee { background: var(--paper) !important; }
-  .marquee-item { color: var(--ink4) !important; }
-  .stats { background: var(--page) !important; }
-  .stat-cell { background: var(--page) !important; color: var(--ink) !important; }
-  .stat-num { color: var(--sky-text) !important; }
-  .stat-desc { color: var(--ink4) !important; }
-  .stat-note { color: var(--ink3) !important; }
-  .cat-returns { background: var(--page) !important; }
-  .cat-returns-title { color: var(--ink) !important; }
-  .cat-returns-sub { color: var(--ink3) !important; }
-  .cat-return-cell { background: var(--page) !important; }
-  .cat-return-num { color: var(--sky-text) !important; }
-  .cat-return-name { color: var(--ink) !important; }
-  .cat-return-why { color: var(--ink3) !important; }
-  .cat-returns-source { color: var(--ink4) !important; }
-  .trust { background: var(--paper) !important; }
-  .trust-pill { color: var(--ink3) !important; }
-  .how { background: var(--page) !important; }
-  .how-steps { background: var(--line) !important; }
-  .how-step { background: var(--page) !important; }
-  .how-step-title { color: var(--ink) !important; }
-  .how-step-desc { color: var(--ink3) !important; }
-  .products { background: var(--page) !important; }
-  .product-card { background: var(--page) !important; }
-  .product-img-wrap { background: var(--cream) !important; }
-  .product-name { color: var(--ink) !important; }
-  .product-price { color: var(--ink2) !important; }
-  .product-mirror-pill { background: rgba(253,252,250,0.95) !important; }
-  .model { background: var(--paper) !important; }
-  .model-card { background: var(--white) !important; }
-  .model-k { color: var(--ink3) !important; }
-  .model-v { color: var(--ink) !important; }
-  .model-stat { background: var(--white) !important; }
-  .model-stat-num { color: var(--sky) !important; }
-  .model-stat-label { color: var(--ink4) !important; }
-  .model-promise { background: var(--sky-bg) !important; }
-  .model-promise-title { color: var(--ink) !important; }
-  .model-promise-body { color: var(--ink3) !important; }
-  .brands { background: var(--page) !important; }
-  .section-h2, .section-h2 em { color: var(--ink) !important; }
-  .section-body { color: var(--ink3) !important; }
-  .perks-box { background: var(--white) !important; }
-  .perks-head { background: var(--white) !important; }
-  .perks-head-title { color: var(--ink4) !important; }
-  .perk { color: var(--ink3) !important; background: transparent !important; }
-  .ps-title { color: var(--ink) !important; }
-  .ps-desc { color: var(--ink3) !important; }
-  .fitting { background: var(--paper) !important; }
-  .fitting-card { background: var(--white) !important; }
-  .fitting-card-head { background: var(--white) !important; }
-  .mrow { background: transparent !important; color: var(--ink) !important; }
-  .mrow:hover { background: var(--paper) !important; }
-  .mkey { color: var(--ink3) !important; }
-  .minput { background: var(--paper) !important; color: var(--ink) !important; border-color: var(--line) !important; }
-  .fit-result-box { background: var(--white) !important; }
-  .fit-result-head { background: var(--white) !important; color: var(--ink4) !important; }
-  .fbar-label { color: var(--ink3) !important; }
-  .fit-verdict { color: var(--ink3) !important; }
-  .faq { background: var(--page) !important; }
-  .faq-q { color: var(--ink) !important; background: transparent !important; }
-  .faq-a { color: var(--ink3) !important; }
-  .cta { background: var(--cream) !important; }
-  .cta-eyebrow { color: var(--ink3) !important; }
-  .cta-h2 { color: var(--ink) !important; }
-  .cta-sub { color: var(--ink3) !important; }
-  .cta-input { background: var(--white) !important; color: var(--ink) !important; border-color: var(--line) !important; }
-  .cta-note { color: var(--ink4) !important; }
-  footer { background: var(--paper) !important; }
-  .footer-copy, .footer-legal a, .footer-col-head { color: var(--ink4) !important; }
-  .footer-links a { color: var(--ink3) !important; }
-  .flogo-word { color: var(--ink) !important; }
-  .footer-tagline { color: var(--ink4) !important; }
-  input, button { color-scheme: light !important; }
-}
-
-
-/* ── MOBILE FONT SIZE FIXES ── */
-@media (max-width: 600px) {
-  .section-h2 {
-    font-size: 28px !important;
-    line-height: 1.15 !important;
-    letter-spacing: -.005em !important;
-  }
-  .hero-wordmark {
-    font-size: 52px !important;
-    line-height: 1 !important;
-  }
-  .hero-tagline {
-    font-size: 16px !important;
-  }
-  .hero-h1 {
-    font-size: 36px !important;
-  }
-  .fitting-title {
-    font-size: 28px !important;
-    line-height: 1.15 !important;
-  }
-  .faq-title {
-    font-size: 28px !important;
-  }
-  .cta-h2 {
-    font-size: 36px !important;
-    line-height: 1.1 !important;
-  }
-  .stat-num {
-    font-size: 44px !important;
-  }
-  .hero-stat-num {
-    font-size: 22px !important;
-  }
-  .how-step-num {
-    font-size: 36px !important;
-  }
-  .model-stat-num {
-    font-size: 32px !important;
-  }
-  .products-title {
-    font-size: 18px !important;
-  }
-  .hero-body {
-    font-size: 13px !important;
-  }
-  .hero-left {
-    padding: 40px 20px 32px !important;
-  }
-  .how, .products, .model, .brands, .fitting, .faq, .cta {
-    padding: 52px 20px !important;
-  }
-  .how-steps {
-    grid-template-columns: 1fr !important;
-  }
-  .product-grid {
-    grid-template-columns: 1fr 1fr !important;
-  }
-  .hero-left-bottom {
-    gap: 16px !important;
-  }
-  .model-grid2 {
-    grid-template-columns: 1fr 1fr !important;
-  }
-  .trust {
-    gap: 14px !important;
-    padding: 14px 20px !important;
-  }
-  .stat-cell {
-    padding: 32px 20px !important;
-  }
-  .nav-inner {
-    padding: 0 16px !important;
-  }
-  .footer-top {
-    grid-template-columns: 1fr !important;
-  }
-  footer {
-    padding: 32px 20px 20px !important;
-  }
-}
-
-
-@media (max-width: 600px) {
-  .fitting .rv[style*="grid-template-columns:repeat(3,1fr)"] {
-    display: flex !important;
-    flex-direction: column !important;
-  }
-}
-
-
-/* 3-step experience grid mobile fix */
-@media (max-width: 700px) {
-  [style*="grid-template-columns:repeat(3,1fr)"] {
-    display: flex !important;
-    flex-direction: column !important;
-  }
-}
-
+/* ── SIGN-UP ── */
+.split.top{align-items:start}
+.split.top .p:first-child{margin-top:0}
+.who{border:0;display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.who legend{font-size:14px;color:var(--ink2);margin-bottom:8px}
+.who label{display:flex;align-items:center;gap:10px;min-height:48px;padding:0 16px;border:1px solid var(--line);border-radius:4px;background:var(--white);font-size:15px;cursor:pointer}
+.who label:has(input:checked){border-color:var(--sky-text);background:var(--sky-bg)}
+.who input{accent-color:var(--sky-text);width:18px;height:18px;flex:none}
+.mail-label{display:block;font-size:14px;color:var(--ink2);margin-bottom:8px}
+.mail{display:flex;gap:10px}
+.mail input{flex:1;min-width:0;min-height:50px;padding:0 16px;border:1px solid var(--ink4);border-radius:4px;background:var(--white);color:var(--ink);font-family:var(--font-sans);font-size:16px}
+.mail .btn{border:0;cursor:pointer;min-height:50px;padding:0 26px}
+.mail .btn:disabled{opacity:.6;cursor:default}
+.hp{position:absolute;left:-9999px}
+.join-note{font-size:14px;color:var(--ink3);margin-top:12px;min-height:1.6em}
+.join-note.err{color:var(--rose-text)}
+.join-note.ok{font-family:var(--font-serif);font-size:20px;color:var(--sky-text)}
 
 /* ── HERO RIGHT — INTERACTIVE FIT DEMO (Sprint 107) ── */
 .hero-right{background:var(--cream);border-left:1px solid var(--line);position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 32px}
-@keyframes blk{0%,100%{opacity:1}50%{opacity:.3}}
 .fd{position:relative;z-index:1;width:100%;max-width:640px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);background:var(--white);border:1px solid var(--line);border-radius:10px;overflow:hidden}
 .fd-stage{position:relative;min-width:0;overflow:hidden;background:#D5E6E9}
 .fd-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 30%;display:block}
@@ -609,101 +182,79 @@ footer{background:var(--paper);border-top:1px solid var(--line);padding:52px 48p
   .fd-btn{font-size:13px}
 }
 
-/* Keyboard focus — visible outline for tab navigation (a11y) */
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+/* ── FOOTER ── */
+footer{background:var(--paper);border-top:1px solid var(--line);padding:52px 48px 28px}
+.footer-top{display:grid;grid-template-columns:1.6fr 1fr 1fr 1fr;gap:40px;padding-bottom:40px;border-bottom:1px solid var(--line)}
+.footer-brand-logo{display:flex;align-items:baseline;text-decoration:none;margin-bottom:10px}
+.flogo-word{font-family:var(--font-mono);font-size:18px;font-weight:500;letter-spacing:3px;color:var(--ink)}
+.flogo-flip{display:inline-block;transform:scaleX(-1);color:var(--sky)}
+.footer-tagline{font-family:var(--font-serif);font-style:italic;font-size:13px;color:var(--ink4);margin-bottom:0}
+.footer-col-head{font-size:10px;letter-spacing:.2em;color:var(--ink4);margin-bottom:16px}
+.footer-links{display:flex;flex-direction:column;gap:10px}
+.footer-links a{font-size:13px;color:var(--ink3);text-decoration:none;transition:color .2s}
+.footer-links a:hover{color:var(--ink)}
+.footer-link-disabled{font-size:13px;color:var(--ink4);cursor:default}
+.footer-soon{font-size:11px;color:var(--ink4)}
+.footer-bottom{display:flex;justify-content:space-between;align-items:center;padding-top:20px;flex-wrap:wrap;gap:10px}
+.footer-copy{font-size:11px;color:var(--ink4)}
+.footer-legal{display:flex;gap:20px}
+.footer-legal a{font-size:11px;color:var(--ink4);text-decoration:none;transition:color .2s}
+.footer-legal a:hover{color:var(--ink)}
 
-/* ── Launch notify (Sprint 68) ── */
-.notify{padding:64px 48px;border-bottom:1px solid var(--line);text-align:center;background:var(--paper)}
-.notify-h{font-family:var(--font-serif);font-size:clamp(22px,3vw,30px);font-weight:500;margin-bottom:10px}
-.notify-sub{font-size:13px;color:var(--ink3);margin-bottom:22px}
-.notify-form{display:flex;gap:10px;justify-content:center;max-width:440px;margin:0 auto;flex-wrap:wrap}
-.notify-note{font-size:12px;margin-top:14px;color:var(--sky-text)}
-@media(max-width:700px){.notify{padding:48px 20px}}
+.footer-links{gap:0}
+.footer-links a,.footer-legal a{padding:11px 2px;min-height:44px}
+.footer-top{grid-template-columns:1.6fr 1fr 1fr 1fr}
 
-/* Reduced motion — honor the OS preference (WCAG 2.3.3). Additive overrides
-   only: decorative animation stops in its resting (visible) state,
-   scroll-reveals render immediately, and the hero fit demo opens on its
-   finished result instead of playing the change of clothes. */
-@media (prefers-reduced-motion: reduce){
+@media(max-width:960px){
+  .nav-inner{padding:0 24px}
+  .hero{grid-template-columns:minmax(0,1fr);min-height:0}
+  .hero-left{padding:52px 24px 44px}
+  .sec{padding:68px 24px}
+  .split{grid-template-columns:minmax(0,1fr);gap:44px}
+  .split.top{gap:24px}
+  .steps{gap:28px}
+  .footer-top{grid-template-columns:1fr 1fr;gap:28px}
+  footer{padding:40px 24px 24px}
+}
+@media(max-width:700px){
+  .steps,.two{grid-template-columns:minmax(0,1fr)}
+  .steps{gap:32px;margin-top:36px}
+  .side{padding:28px 22px}
+}
+@media(max-width:600px){
+  .nav-inner{padding:0 16px}
+  .hero-left{padding:40px 20px 36px}
+  .hero-body,.p,.story .p{font-size:16px}
+  .sec{padding:56px 20px}
+  footer{padding:32px 20px 20px}
+}
+@media(max-width:420px){.mail{flex-direction:column}}
+
+/* Keyboard focus */
+a:focus-visible,button:focus-visible,input:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--sky-text);outline-offset:2px}
+.nav-link{padding:13px 10px;margin:-13px -10px}
+.nav-burger,.nav-mobile-close{min-width:44px;min-height:44px}
+.footer-brand-logo{padding:14px 2px}
+.footer-col-head{font-size:11px}
+/* The demo opens on its finished result when the OS asks for less motion. */
+@media(prefers-reduced-motion:reduce){
   html:focus-within{scroll-behavior:auto}
-  .mirror-dot,.live-dot,.marquee-inner{animation:none}
-  .rv,.rvl{opacity:1;transform:none;transition:none}
   .fd-look,.fd-lines{transition:none}
 }
-
-/* == Sprint 93/93.1: mobile floors (inputs >=16px, text >=11px) + 44px hit areas at ALL widths == */
-/* hit areas — all widths (93.1) */
-footer a{display:inline-block;padding:14px 2px}
-.nav-link{padding:13px 10px;margin:-13px -10px}
-.hero-mirr-btn{padding:16px 12px}
-.nav-burger{min-width:44px;min-height:44px}
-.cta-btn{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
-@media(max-width:768px){
-input,textarea,select{font-size:16px !important}
-[style*="font-size:8px"],[style*="font-size:9px"],[style*="font-size:10px"]{font-size:11px !important}
-.hero-eyebrow,.hero-stat-label,.hero-stat-source,.marquee-item,.section-eyebrow,.how-step-tag,.product-tag,.mirror-pill-label,.product-cat,.model-card-head,.model-stat-label,.ps-tag,.perks-head-title,.perks-founding,.fitting-card-title,.fitting-card-live,.fit-result-head,.rwd-eyebrow,.footer-col-head{font-size:11px !important}
-}
-@media(max-width:480px){.hero-left-bottom{display:grid;grid-template-columns:1fr 1fr;gap:16px 12px}}
 </style>
-<noscript><style>.rv,.rvl{opacity:1;transform:none}</style></noscript>
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Organization",
   "name": "Mirr",
   "url": "https://www.trymirr.com",
-  "description": "Mirr is the virtual try-on marketplace. Customers see exactly how clothing fits their body before they buy.",
+  "description": "See clothes on your own body and check your size against the garment's real measurements, before you buy.",
   "logo": "https://www.trymirr.com/favicon.png"
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "How does the founding brand commission work?",
-      "acceptedAnswer": { "@type": "Answer", "text": "From launch, when a customer purchases through Mirr, Stripe processes the full payment and 92% transfers to your brand account within 2 business days. We keep 8% as founding brands. Standard brands are 12%. Automatic on every transaction — no invoicing, no chasing payments." }
-    },
-    {
-      "@type": "Question",
-      "name": "What product photos do I need?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Flat-lay images work best — the garment laid flat on a plain surface, or on a hanger against a clean background. No models wearing the item. You'll also submit exact garment dimensions so the fit score works accurately for customers." }
-    },
-    {
-      "@type": "Question",
-      "name": "Does listing on Mirr replace my own website?",
-      "acceptedAnswer": { "@type": "Answer", "text": "No. Mirr is an additional sales channel — like listing on a marketplace. Your own store stays exactly as it is. Mirr brings you customers who want to try before they buy." }
-    },
-    {
-      "@type": "Question",
-      "name": "How does shipping work?",
-      "acceptedAnswer": { "@type": "Answer", "text": "From launch: you ship directly to the customer. When a sale is made you receive the order details and shipping address, and fulfil exactly as you would from your own store. Mirr handles payment and commission." }
-    },
-    {
-      "@type": "Question",
-      "name": "What about returns?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Returns are handled between you and the customer per your policy. If a return results in a refund, the commission on that transaction will be reversed automatically. Mirr is built to reduce wrong-size returns. We don't promise a percentage, because we don't have our own results yet." }
-    },
-    {
-      "@type": "Question",
-      "name": "How quickly can my brand go live?",
-      "acceptedAnswer": { "@type": "Answer", "text": "Within 3 business days of submitting your product photos and dimensions. Once approved your products are visible to all Mirr shoppers immediately." }
-    },
-    {
-      "@type": "Question",
-      "name": "Is there a minimum number of products?",
-      "acceptedAnswer": { "@type": "Answer", "text": "No minimum. Start with one product. Most founding brands start with 3–5 best-sellers to test performance before uploading their full catalogue." }
-    }
-  ]
 }
 </script>
 </head>
 <body>
 <a class="skip-link" href="#main">Skip to content</a>
-
-<div class="band">Now accepting founding brands — <em>8% commission locked 12 months</em>, zero monthly fee</div>
 
 <div id="nav" data-variant="home"><noscript><div style="padding:14px 24px;border-bottom:1px solid var(--line);font-size:13px"><a href="/" style="color:var(--sky-text);text-decoration:none">← Mirr home</a></div></noscript></div>
 <script src="/nav.js"></script>
@@ -711,12 +262,10 @@ input,textarea,select{font-size:16px !important}
 <div class="nav-mobile-panel" id="nav-mobile-panel" role="dialog" aria-modal="true" aria-label="Site menu">
   <button class="nav-mobile-close" aria-label="Close menu" onclick="closeMobileNav()">✕</button>
   <a href="#how" onclick="closeMobileNav()">How it works</a>
-  <a href="#brands" onclick="closeMobileNav()">For brands</a>
-  <a href="#fitting" onclick="closeMobileNav()">Fitting room</a>
-  <a href="#faq" onclick="closeMobileNav()">FAQ</a>
-  <a href="/brand-demo" onclick="closeMobileNav()">Live demo</a>
-  <a href="/submit-products" onclick="closeMobileNav()">Submit products</a>
-  <a href="/list-your-brand" class="nav-mobile-cta" onclick="closeMobileNav()">List your brand →</a>
+  <a href="#why" onclick="closeMobileNav()">Why Mirr</a>
+  <a href="#story" onclick="closeMobileNav()">Our story</a>
+  <a href="/for-brands" onclick="closeMobileNav()">For brands</a>
+  <a href="/brand-demo" class="nav-mobile-cta" onclick="closeMobileNav()">Try it on</a>
 </div>
 <script>
 function toggleMobileNav(){
@@ -764,38 +313,13 @@ document.getElementById('nav-mobile-panel').addEventListener('keydown', function
 <!-- HERO -->
 <section class="hero">
   <div class="hero-left">
-    <div class="hero-left-top">
-      <div class="hero-eyebrow">VIRTUAL TRY-ON MARKETPLACE</div>
-      <h1 class="hero-h1-wrap">
-        <span class="hero-wordmark" aria-hidden="true">MIR<span class="flip">R</span></span>
-        <span class="visually-hidden">Mirr — virtual try-on marketplace: see clothes on your own body before you buy</span>
-      </h1>
-      <p class="hero-tagline">try it on. buy with confidence.</p>
-      <p class="hero-body">The marketplace where customers see themselves in your clothing before they buy it. Built so shoppers of every age can try before they commit — from their own home.</p>
-      <div class="hero-actions">
-        <a href="/list-your-brand" class="btn-dark">LIST YOUR BRAND</a>
-        <a href="#how" class="btn-soft">HOW IT WORKS</a>
-      </div>
+    <h1 class="hero-h1">See it on you. <em>Know your size before you buy.</em></h1>
+    <p class="hero-body">Mirr shows you clothes on your own body, then checks your measurements against the garment's.</p>
+    <div class="hero-actions">
+      <a href="/brand-demo" class="btn">Try it with your photo</a>
+      <a href="/for-brands" class="link">I'm a brand</a>
     </div>
-    <div class="hero-left-bottom">
-      <div class="hero-stat">
-        <div class="hero-stat-num">20–40%</div>
-        <div class="hero-stat-label">ONLINE RETURN<br>RATE*</div>
-      </div>
-      <div class="hero-stat">
-        <div class="hero-stat-num">$10–65</div>
-        <div class="hero-stat-label">COST PER<br>RETURN*</div>
-      </div>
-      <div class="hero-stat">
-        <div class="hero-stat-num">8%</div>
-        <div class="hero-stat-label">FOUNDING<br>RATE</div>
-      </div>
-      <div class="hero-stat">
-        <div class="hero-stat-num">3 days</div>
-        <div class="hero-stat-label">BRAND<br>VERIFIED</div>
-      </div>
-    </div>
-    <div class="hero-stat-source">*NRF 2025 Retail Returns Landscape — blended industry ranges, not Mirr-measured data.</div>
+    <p class="hero-small">Free, no sign-up. It takes a couple of minutes.</p>
   </div>
 
   <!-- HERO RIGHT — INTERACTIVE FIT DEMO (Sprint 107)
@@ -837,383 +361,110 @@ document.getElementById('nav-mobile-panel').addEventListener('keydown', function
   </div>
 </section>
 
-<!-- MARQUEE -->
-<div class="marquee">
-  <div class="marquee-inner">
-    <div class="marquee-item">ACTIVEWEAR <span class="marquee-sep">—</span> STREETWEAR <span class="marquee-sep">—</span> FASHION <span class="marquee-sep">—</span> BOUTIQUE <span class="marquee-sep">—</span> ATHLEISURE <span class="marquee-sep">—</span> DENIM <span class="marquee-sep">—</span> OUTERWEAR <span class="marquee-sep">—</span> FORMALWEAR <span class="marquee-sep">—</span> RESORT <span class="marquee-sep">—</span> LUXURY <span class="marquee-sep">—</span> BASICS <span class="marquee-sep">—</span></div>
-    <div class="marquee-item">ACTIVEWEAR <span class="marquee-sep">—</span> STREETWEAR <span class="marquee-sep">—</span> FASHION <span class="marquee-sep">—</span> BOUTIQUE <span class="marquee-sep">—</span> ATHLEISURE <span class="marquee-sep">—</span> DENIM <span class="marquee-sep">—</span> OUTERWEAR <span class="marquee-sep">—</span> FORMALWEAR <span class="marquee-sep">—</span> RESORT <span class="marquee-sep">—</span> LUXURY <span class="marquee-sep">—</span> BASICS <span class="marquee-sep">—</span></div>
+<!-- THE PROBLEM -->
+<section class="sec">
+  <div class="in split">
+    <div>
+      <h2 class="h2">A medium in one brand is a large in another.</h2>
+      <p class="p">So you guess. Or you order two sizes and send one back.</p>
+    </div>
+    <figure>
+      <svg class="tees" viewBox="0 0 400 190" role="img" aria-label="Two t-shirts, both labelled M. One is clearly wider than the other.">
+        <g fill="var(--white)" stroke="var(--ink2)" stroke-width="1.5" stroke-linejoin="round">
+          <path transform="translate(22 28) scale(.9)" vector-effect="non-scaling-stroke" d="M34 14 L62 4 Q80 16 98 4 L126 14 L152 44 L130 60 L120 50 L120 150 L40 150 L40 50 L30 60 L8 44 Z"/>
+          <path transform="translate(200 8) scale(1.17 1.06)" vector-effect="non-scaling-stroke" d="M34 14 L62 4 Q80 16 98 4 L126 14 L152 44 L130 60 L120 50 L120 150 L40 150 L40 50 L30 60 L8 44 Z"/>
+        </g>
+        <g font-family="DM Mono, monospace" font-size="20" fill="var(--sky-text)" text-anchor="middle"><text x="94" y="100">M</text><text x="293.6" y="100">M</text></g>
+        <g stroke="var(--sky)" stroke-width="1.5"><path d="M58 176H130M58 171v10M130 171v10M246.8 176H340.4M246.8 171v10M340.4 171v10"/></g>
+      </svg>
+      <figcaption class="fig-note">Same label, different shirt.</figcaption>
+    </figure>
   </div>
-</div>
-
-<!-- CATEGORY RETURN RATES — replaces the old repeated 30%/$65/8% block.
-     Real industry data (NRF 2025 Retail Returns Landscape; cited blended figures
-     from category-level return studies), tied directly to the category marquee
-     above. Ties the brand pitch to the shopper's actual category instead of a
-     single blended average. Source note included for credibility + so this is
-     easy to update if better data comes in. -->
-<section class="cat-returns rv">
-  <div class="cat-returns-head">
-    <div class="section-eyebrow">BY CATEGORY</div>
-    <h3 class="cat-returns-title">Fit-driven returns aren't evenly spread.</h3>
-    <p class="cat-returns-sub">Some categories lose far more to fit guesswork than others — which is exactly where Mirr does the most work.</p>
-  </div>
-  <div class="cat-returns-grid">
-    <div class="cat-return-cell">
-      <div class="cat-return-num" data-count="25" data-suffix="%">25%</div>
-      <div class="cat-return-name">DENIM</div>
-      <div class="cat-return-why">Inconsistent sizing across cuts — skinny, bootcut, straight all fit differently at the same size.</div>
-    </div>
-    <div class="cat-return-cell">
-      <div class="cat-return-num" data-count="25" data-suffix="%">25%</div>
-      <div class="cat-return-name">ACTIVEWEAR</div>
-      <div class="cat-return-why">Tight-fit preference makes leggings, bras, and compression wear especially size-sensitive.</div>
-    </div>
-    <div class="cat-return-cell">
-      <div class="cat-return-num" data-count="30" data-suffix="%">30%</div>
-      <div class="cat-return-name">OUTERWEAR</div>
-      <div class="cat-return-why">Hard to judge warmth, weight, and layering room without trying it on first.</div>
-    </div>
-    <div class="cat-return-cell">
-      <div class="cat-return-num" data-count="30" data-suffix="%">30%</div>
-      <div class="cat-return-name">FORMALWEAR</div>
-      <div class="cat-return-why">Dresses, suits, and gowns need precision fit — the hardest category to get right online.</div>
-    </div>
-  </div>
-  <div class="cat-returns-source">Source: NRF 2025 Retail Returns Landscape; category return-rate research, 2025–26. Figures are blended industry ranges, not Mirr-measured data.</div>
 </section>
-
-<!-- TRUST -->
-<div class="trust rv">
-  <div class="trust-pill">AGES 18–65+</div>
-  <div class="trust-pill">ALL BODY TYPES</div>
-  <div class="trust-pill">ALL GENDERS</div>
-  <div class="trust-pill">EVERY STYLE</div>
-  <div class="trust-pill">WORLDWIDE</div>
-</div>
 
 <!-- HOW IT WORKS -->
-<section class="how" id="how">
-  <div class="section-eyebrow rv">HOW IT WORKS</div>
-  <h2 class="section-h2 rv">Two sides.<br><em>One platform.</em></h2>
-  <p class="section-body rv">Mirr connects clothing brands with shoppers who want to feel confident before they commit. Brands sell more. Customers return less.</p>
-  <div class="how-steps rv">
-    <div class="how-step">
-      <div class="how-step-num">01</div>
-      <div class="how-step-tag">FOR BRANDS</div>
-      <div class="how-step-title">Tell us about your brand — free</div>
-      <div class="how-step-desc">Two minutes of details. No credit card. Your brand verified within 3 business days.</div>
-    </div>
-    <div class="how-step">
-      <div class="how-step-num">02</div>
-      <div class="how-step-tag">FOR BRANDS</div>
-      <div class="how-step-title">Upload products and dimensions</div>
-      <div class="how-step-desc">Flat-lay product photos and garment measurements. Our form guides you through every field.</div>
-    </div>
-    <div class="how-step">
-      <div class="how-step-num">03</div>
-      <div class="how-step-tag">FOR SHOPPERS</div>
-      <div class="how-step-title">Browse, try on, buy with certainty</div>
-      <div class="how-step-desc">Upload your photo, enter measurements once. See exactly how every item fits your body before you commit.</div>
-    </div>
-    <div class="how-step">
-      <div class="how-step-num">04</div>
-      <div class="how-step-tag">FOR BRANDS</div>
-      <div class="how-step-title">Ship orders and receive payouts</div>
-      <div class="how-step-desc">From launch: fulfil directly to customers, with 92% of every sale transferred to your Stripe account within 2 business days (founding rate).</div>
-    </div>
+<section class="sec tint" id="how">
+  <div class="in">
+    <h2 class="h2">How it works</h2>
+    <ol class="steps">
+      <li class="step"><span class="step-n" aria-hidden="true">1</span><h3 class="h3">Pick something you like</h3><p>Every piece on Mirr is listed with its own measurements, not just a size label.</p></li>
+      <li class="step"><span class="step-n" aria-hidden="true">2</span><h3 class="h3">Add one photo of you</h3><p>You'll see the piece on your own body. We use your photo to make that picture and nothing else. <a href="/privacy">How we handle photos</a></p></li>
+      <li class="step"><span class="step-n" aria-hidden="true">3</span><h3 class="h3">Check your size</h3><p>Enter your measurements. We compare them with the garment's and suggest the size that sits closest.</p></li>
+    </ol>
   </div>
 </section>
 
-<!-- PRODUCT GRID -->
-<!-- LAUNCH NOTIFY (Sprint 68) — hidden unless notifyInit confirms a live form ID -->
-<section class="notify" id="notify-block" style="display:none">
-  <h2 class="notify-h">Be there when the fitting room opens.</h2>
-  <p class="notify-sub">Leave your email and we'll send exactly one message — when Mirr goes live.</p>
-  <form class="notify-form" id="notify-form" onsubmit="notifySubmit(event)">
-    <input type="hidden" name="type" value="launch-notify">
-    <input type="text" name="_gotcha" style="position:absolute;left:-9999px" aria-hidden="true" tabindex="-1" autocomplete="off">
-    <input type="email" class="cta-input" id="notify-email" name="email" autocomplete="email" placeholder="your email" required aria-label="Your email address">
-    <button class="cta-btn" id="notify-btn" type="submit">NOTIFY ME</button>
-  </form>
-  <p class="notify-note" id="notify-note" role="status" aria-live="polite"></p>
-</section>
-
-<section class="products">
-  <div class="products-header rv">
-    <div class="products-title">Browse the marketplace</div>
-    <div class="products-sub">Every item — fitted before it ships.</div>
-  </div>
-  <div class="product-grid rv">
-    <div class="product-card">
-      <div class="product-img-wrap">
-        <img loading="lazy" width="500" height="500" src="https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=500&q=80&fit=crop" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1618354691373-d851c5c3a990?w=500&q=80'" alt="White Performance Tee">
-        <div class="product-tag">BESTSELLER</div>
-        <div class="product-mirror-pill"><span class="mirror-pill-label">MIRROR IT</span><span class="mirror-pill-arrow">→</span></div>
+<!-- WHY IT MATTERS -->
+<section class="sec" id="why">
+  <div class="in">
+    <h2 class="h2">Better for the person buying, and the brand selling</h2>
+    <div class="two">
+      <div class="side">
+        <h3 class="h3">For shoppers</h3>
+        <ul>
+          <li>See it on your own body, not a model's.</li>
+          <li>Compare sizes using the garment's real measurements.</li>
+          <li>Try it before you pay for it.</li>
+        </ul>
+        <a class="link" href="/brand-demo">Try it with your photo</a>
       </div>
-      <div class="product-info">
-        <div class="product-cat">ACTIVEWEAR</div>
-        <div class="product-name">White Performance Tee</div>
-        <div class="product-price">$54.99</div>
-      </div>
-    </div>
-    <div class="product-card">
-      <div class="product-img-wrap">
-        <img loading="lazy" width="500" height="749" src="https://images.unsplash.com/photo-1552902865-b72c031ac5ea?w=500&q=80&fit=crop" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1539185441755-769473a23570?w=500&q=80'" alt="Olive Performance Joggers">
-        <div class="product-tag">NEW</div>
-        <div class="product-mirror-pill"><span class="mirror-pill-label">MIRROR IT</span><span class="mirror-pill-arrow">→</span></div>
-      </div>
-      <div class="product-info">
-        <div class="product-cat">ACTIVEWEAR</div>
-        <div class="product-name">Olive Performance Joggers</div>
-        <div class="product-price">$79.99</div>
-      </div>
-    </div>
-    <div class="product-card">
-      <div class="product-img-wrap">
-        <img loading="lazy" width="500" height="750" src="https://images.unsplash.com/photo-1506629082955-511b1aa562c8?w=500&q=80&fit=crop" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=500&q=80'" alt="Slate Blue Leggings">
-        <div class="product-mirror-pill"><span class="mirror-pill-label">MIRROR IT</span><span class="mirror-pill-arrow">→</span></div>
-      </div>
-      <div class="product-info">
-        <div class="product-cat">FASHION</div>
-        <div class="product-name">Slate Blue Leggings</div>
-        <div class="product-price">$69.99</div>
-      </div>
-    </div>
-    <div class="product-card">
-      <div class="product-img-wrap">
-        <img loading="lazy" width="500" height="667" src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=500&q=80&fit=crop" onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1624548140129-74786c5f1279?w=500&q=80'" alt="Camel Zip-Up Jacket">
-        <div class="product-tag">TRENDING</div>
-        <div class="product-mirror-pill"><span class="mirror-pill-label">MIRROR IT</span><span class="mirror-pill-arrow">→</span></div>
-      </div>
-      <div class="product-info">
-        <div class="product-cat">STREETWEAR</div>
-        <div class="product-name">Camel Zip-Up Jacket</div>
-        <div class="product-price">$99.99</div>
+      <div class="side">
+        <h3 class="h3">For brands</h3>
+        <ul>
+          <li>Show your clothes on the people thinking of buying them.</li>
+          <li>Give better size advice than a size chart.</li>
+          <li>Pay only when you sell. No monthly fee.</li>
+        </ul>
+        <a class="link" href="/for-brands">What it costs and how to join</a>
       </div>
     </div>
   </div>
 </section>
 
-<!-- MODEL -->
-<section class="model" id="model">
-  <div class="model-layout">
-    <div class="rvl">
-      <div class="section-eyebrow">OUR MODEL</div>
-      <h2 class="section-h2">We only earn<br><em>when you earn.</em></h2>
-      <p class="section-body">No monthly fee. No setup costs. No contracts. Commission only on sales we generate — if we don't deliver, you've paid nothing.</p>
-      <div class="model-card">
-        <div class="model-card-head">COMMISSION BREAKDOWN</div>
-        <div class="model-row"><span class="model-k">Monthly fee</span><span class="model-v">$0.00</span></div>
-        <div class="model-row"><span class="model-k">Setup cost</span><span class="model-v">$0.00</span></div>
-        <div class="model-row"><span class="model-k">Contract required</span><span class="model-v">None</span></div>
-        <div class="model-row"><span class="model-k">Founding brand commission</span><span class="model-v sky">8% — locked 12 months</span></div>
-        <div class="model-row"><span class="model-k">Standard brand commission</span><span class="model-v sky">12%</span></div>
-        <div class="model-row"><span class="model-k">Premium placement <span class="model-tip" title="Homepage hero positioning, Featured Brand badge, priority search ranking, and the weekly Mirr Pick editorial spotlight — on top of everything in Standard Listing.">ⓘ</span></span><span class="model-v sky">15%</span></div>
-        <div class="model-row"><span class="model-k">You receive (founding)</span><span class="model-v sky">92%</span></div>
-        <div class="model-row"><span class="model-k">Payout timeline</span><span class="model-v">2 business days</span></div>
-        <div class="model-note">A founding brand doing $20,000/month pays $1,600 in commission. Most fashion marketplaces take a noticeably larger cut — at 8% you keep more of every sale, with virtual try-on built in. A single prevented return saves $10–$65 (NRF 2025 Retail Returns Landscape; blended industry ranges, not Mirr-measured). The maths heavily favour you.</div>
-        <div class="model-note" style="margin-top:10px"><strong>Premium placement</strong> is optional, not required — it adds homepage hero positioning, a Featured Brand badge, priority search ranking, and the weekly Mirr Pick editorial spotlight on top of your standard listing. Most founding brands start on the standard rate and can add it later.</div>
-      </div>
-    </div>
-    <div class="rv" style="padding-top:8px">
-      <div class="model-grid2">
-        <div class="model-stat"><div class="model-stat-num">$0</div><div class="model-stat-label">TO LIST YOUR BRAND</div></div>
-        <div class="model-stat"><div class="model-stat-num">92%</div><div class="model-stat-label">OF EVERY SALE YOURS</div></div>
-      </div>
-      <div class="model-grid2">
-        <div class="model-stat"><div class="model-stat-num">3bd</div><div class="model-stat-label">FROM SUBMISSION TO LIVE</div></div>
-        <div class="model-stat"><div class="model-stat-num">2bd</div><div class="model-stat-label" style="color:var(--ink4)">STRIPE PAYOUT</div></div>
-      </div>
-      <div class="model-promise">
-        <div class="model-promise-title">The Mirr promise</div>
-        <div class="model-promise-body">We built Mirr from the ground up with one principle — we only earn when we genuinely help you sell. No subscriptions. No retainers. No minimums. If Mirr doesn't work for you, you've paid nothing. That's the promise.</div>
-      </div>
+<!-- OUR STORY — the founders' own account, unnamed by choice. Don't add names or details. -->
+<section class="sec tint story" id="story">
+  <div class="in split top">
+    <h2 class="h2">Why we're building Mirr</h2>
+    <div>
+    <p class="p">One of us is petite, and finding clothes online that fit her is hard. To save time, she'd order the same piece in several sizes, keep the one that fit best and send the rest back. The brand offered free returns, so it cost her nothing.</p>
+    <p class="p">It cost the brand, though. Someone pays for every one of those parcels.</p>
+    <p class="p">Mirr is meant to help with both: more confidence for the person buying, and fewer wrong-size returns for the brand to pay for.</p>
     </div>
   </div>
 </section>
 
-<!-- FOR BRANDS -->
-<section class="brands" id="brands">
-  <div class="section-eyebrow rv">FOR BRANDS</div>
-  <h2 class="section-h2 rv">List your brand.<br><em>We handle the rest.</em></h2>
-  <div class="brands-layout">
-    <div class="rvl">
-      <div class="process-step">
-        <div class="ps-line"><div class="ps-num">01</div><div class="ps-conn"></div></div>
-        <div class="ps-body"><div class="ps-tag">GETTING STARTED</div><div class="ps-title">Tell us about your brand — free</div><div class="ps-desc">Two minutes of details. No credit card required. Your brand verified within 3 business days.</div></div>
-      </div>
-      <div class="process-step">
-        <div class="ps-line"><div class="ps-num">02</div><div class="ps-conn"></div></div>
-        <div class="ps-body"><div class="ps-tag">YOUR PRODUCTS</div><div class="ps-title">Upload products and dimensions</div><div class="ps-desc">Flat-lay photos and garment dimensions — chest, waist, length, inseam. <a href="/submit-products" style="color:var(--sky-text);text-decoration:none;border-bottom:1px solid rgba(123,174,200,.35)">Our product form</a> guides you through every field in minutes.</div></div>
-      </div>
-      <div class="process-step">
-        <div class="ps-line"><div class="ps-num">03</div><div class="ps-conn"></div></div>
-        <div class="ps-body"><div class="ps-tag">GOING LIVE</div><div class="ps-title">Your products appear on Mirr</div><div class="ps-desc">Within 3 business days of submitting your product photos and dimensions, your items are visible to all Mirr shoppers. From launch, you're notified for every sale.</div></div>
-      </div>
-      <div class="process-step">
-        <div class="ps-line"><div class="ps-num">04</div></div>
-        <div class="ps-body"><div class="ps-tag">FULFIL AND EARN</div><div class="ps-title">Ship orders and receive payouts</div><div class="ps-desc">From launch: receive order details and ship directly, with 92% of every sale transferred to your Stripe account within 2 business days (founding rate).</div></div>
-      </div>
-    </div>
-    <div class="rv">
-      <div class="perks-box">
-        <div class="perks-head">
-          <div class="perks-head-title">WHAT FOUNDING BRANDS RECEIVE</div>
-          <div class="perks-founding">FOUNDING</div>
-        </div>
-        <div class="perk"><span class="perk-dot">→</span><span>Listed on Mirr — visible to every shopper on the platform</span></div>
-        <div class="perk"><span class="perk-dot">→</span><span>Virtual try-on applied to all your products automatically</span></div>
-        <div class="perk"><span class="perk-dot">→</span><span>Dimension-based fitting room — exact fit accuracy per garment</span></div>
-        <div class="perk"><span class="perk-dot">→</span><span>Brand dashboard with sales, try-on activity, and earnings</span></div>
-        <div class="perk"><span class="perk-dot">→</span><span>From launch: automatic Stripe payouts within 2 business days of every sale</span></div>
-        <div class="perk"><span class="perk-dot">→</span><span>Zero monthly fee — 8% founding rate locked for 12 months</span></div>
-        <div class="perk"><span class="perk-dot">→</span><span>Founding brand status — first access to every new feature</span></div>
-        <div class="perks-footer">
-          <a href="/brand-demo" style="display:block;text-align:center;text-decoration:none;margin-bottom:10px;font-size:12px;letter-spacing:.05em;font-weight:500;color:var(--white);background:var(--sky);padding:14px 18px;border-radius:4px;transition:background .2s" onmouseover="this.style.background='var(--sky-lt)'" onmouseout="this.style.background='var(--sky)'">SEE THE LIVE DEMO →</a>
-          <a href="/list-your-brand" class="btn-dark" style="display:block;text-align:center;text-decoration:none;margin-bottom:10px">GET STARTED FOR FREE →</a>
-          <a href="/submit-products" style="display:block;text-align:center;font-size:12px;color:var(--sky-text);text-decoration:none;letter-spacing:.08em;padding:13px 10px;border:.5px solid rgba(123,174,200,.3);border-radius:4px;transition:background .2s" onmouseover="this.style.background='rgba(123,174,200,.06)'" onmouseout="this.style.background='transparent'">Already listed? Submit your products →</a>
-        </div>
-      </div>
+<!-- WHERE WE'RE AT -->
+<section class="sec">
+  <div class="in split top">
+    <h2 class="h2">Mirr is new. Here's where we're at.</h2>
+    <div>
+      <p class="p">The try-on works today, and you can use it on our example store. The shop isn't open yet, and we're looking for our first 20 brands.</p>
+      <p class="p">We're also working on a version of Mirr that brands can add to their own websites, so you can try things on wherever you already shop. It isn't ready yet.</p>
+      <p class="p">The photo shows the look. The numbers show the fit. Neither is a guarantee, and we don't have our own results on returns yet. When we do, we'll share them.</p>
     </div>
   </div>
 </section>
 
-<!-- FITTING ROOM -->
-<section class="fitting" id="fitting">
-
-  <!-- INTRO -->
-  <div class="rv" style="text-align:center;max-width:660px;margin:0 auto 52px">
-    <div class="section-eyebrow" style="justify-content:center">THE MIRR EXPERIENCE</div>
-    <h2 class="section-h2">See it on you.<br><em>Know it fits.</em></h2>
-    <p class="section-body" style="max-width:540px;margin:16px auto 0">Most virtual try-ons only show how something looks. Mirr goes further — upload your photo, enter your own body measurements, and see how the garment actually fits your specific shape. One experience. Two problems solved at once.</p>
-  </div>
-
-  <!-- THREE STEPS -->
-  <div class="rv" style="display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);margin-bottom:52px">
-    <div class="how-step" style="text-align:center;padding:40px 24px">
-      <div style="width:44px;height:44px;border-radius:50%;background:var(--sky-bg);border:1px solid var(--sky-brd);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-family:var(--font-mono);font-size:13px;color:var(--sky)">01</div>
-      <div class="how-step-title">Upload your photo</div>
-      <div class="how-step-desc" style="margin-top:8px">A full-length photo of yourself — standing, plain background. Upload it on any product page on Mirr.</div>
-    </div>
-    <div class="how-step" style="text-align:center;padding:40px 24px">
-      <div style="width:44px;height:44px;border-radius:50%;background:var(--sky-bg);border:1px solid var(--sky-brd);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-family:var(--font-mono);font-size:13px;color:var(--sky)">02</div>
-      <div class="how-step-title">Enter your measurements</div>
-      <div class="how-step-desc" style="margin-top:8px">Chest, waist, hips, inseam, height. Saved once to your profile and used automatically across every brand.</div>
-    </div>
-    <div class="how-step" style="text-align:center;padding:40px 24px">
-      <div style="width:44px;height:44px;border-radius:50%;background:var(--sky-bg);border:1px solid var(--sky-brd);display:flex;align-items:center;justify-content:center;margin:0 auto 18px;font-family:var(--font-mono);font-size:13px;color:var(--sky)">03</div>
-      <div class="how-step-title">See it on you — sized to you</div>
-      <div class="how-step-desc" style="margin-top:8px">You see yourself wearing the item and a fit score per dimension. Buy knowing it looks right and fits right.</div>
-    </div>
-  </div>
-
-  <!-- DETAIL + CARD -->
-  <div class="fitting-layout">
-    <div class="rvl">
-      <div class="section-eyebrow">HOW THE FIT SCORE WORKS</div>
-      <h2 class="section-h2" style="font-size:clamp(22px,3vw,40px)">Your measurements.<br><em class="sky">Against the garment.</em></h2>
-      <p class="section-body">Every brand on Mirr submits the exact dimensions of each garment. When you enter your measurements, we compare them side by side and show you a fit score per dimension — so you know before you buy whether the waist will sit right, whether the length works for your height, and whether the chest will feel comfortable.</p>
-      <div class="fitting-points" style="margin-top:24px">
-        <div class="fitting-point"><div class="fitting-dash"></div>Chest, waist, hips, inseam, height — all compared</div>
-        <div class="fitting-point"><div class="fitting-dash"></div>Fit score shown per dimension — not just a size guide</div>
-        <div class="fitting-point"><div class="fitting-dash"></div>"Sits right" vs "runs 2cm short for your height"</div>
-        <div class="fitting-point"><div class="fitting-dash"></div>Measurements saved and reused across every brand</div>
-        <div class="fitting-point"><div class="fitting-dash"></div>We haven't found another marketplace that offers this combination</div>
+<!-- SIGN-UP — the page's only form -->
+<section class="sec tint join" id="join">
+  <div class="in split top">
+    <h2 class="h2">Hear when Mirr opens</h2>
+    <div>
+    <form id="join-form">
+      <input class="hp" type="text" name="_gotcha" aria-hidden="true" tabindex="-1" autocomplete="off">
+      <fieldset class="who">
+        <legend>I'm here as</legend>
+        <label><input type="radio" name="type" value="shopper-waitlist" checked> a shopper</label>
+        <label><input type="radio" name="type" value="brand-interest"> a brand</label>
+      </fieldset>
+      <label class="mail-label" for="join-email">Your email</label>
+      <div class="mail">
+        <input type="email" id="join-email" name="email" autocomplete="email" required aria-describedby="join-note">
+        <button class="btn" id="join-btn" type="submit">Sign up</button>
       </div>
-    </div>
-    <div class="rv">
-      <div class="fitting-card">
-        <div class="fitting-card-head">
-          <span class="fitting-card-title">MIRR — YOUR FIT RESULT</span>
-          <div class="fitting-card-live"><div class="live-dot"></div>EXAMPLE</div>
-        </div>
-        <div style="padding:12px 22px;border-bottom:1px solid var(--line2);font-size:10px;color:var(--ink4);letter-spacing:.1em">YOUR MEASUREMENTS</div>
-        <div class="mrow"><span class="mkey">Height</span><input class="minput" value="178 cm" readonly aria-label="Height — example value"></div>
-        <div class="mrow"><span class="mkey">Chest</span><input class="minput" value="100 cm" readonly aria-label="Chest — example value"></div>
-        <div class="mrow"><span class="mkey">Waist</span><input class="minput" value="88 cm" readonly aria-label="Waist — example value"></div>
-        <div class="mrow"><span class="mkey">Inseam</span><input class="minput" value="81 cm" readonly aria-label="Inseam — example value"></div>
-        <div class="mrow"><span class="mkey">Hips</span><input class="minput" value="100 cm" readonly aria-label="Hips — example value"></div>
-        <div class="fit-result-box">
-          <div class="fit-result-head">FIT RESULT — RUST ZIP-UP JACKET (SIZE M)</div>
-          <div class="fit-result-body">
-            <div class="fbar-row"><span class="fbar-label">Chest</span><div class="fbar-track"><div class="fbar-fill" style="width:97%"></div></div><span class="fbar-pct">97%</span></div>
-            <div class="fbar-row"><span class="fbar-label">Length</span><div class="fbar-track"><div class="fbar-fill" style="width:97%"></div></div><span class="fbar-pct">97%</span></div>
-            <div class="fbar-row"><span class="fbar-label">Waist</span><div class="fbar-track"><div class="fbar-fill" style="width:97%"></div></div><span class="fbar-pct">97%</span></div>
-          </div>
-          <div class="fit-verdict">✓ Size M suits these measurements. The room at the chest and waist is right for a relaxed jacket, and the length suits this height.</div>
-        </div>
-        <div style="padding:14px 22px;background:var(--sky-bg);border-top:1px solid var(--sky-brd);font-size:12px;color:var(--sky-text);font-style:italic">
-          An example, scored the same way as the products on Mirr.
-        </div>
-      </div>
-    </div>
-  </div>
-
-</section>
-
-<!-- FAQ -->
-<section class="faq" id="faq">
-  <div class="faq-layout">
-    <div class="faq-left rvl">
-      <div class="section-eyebrow">FAQ</div>
-      <h2 class="section-h2">Questions<br><em>answered.</em></h2>
-      <p class="section-body" style="margin-top:16px">Everything you need to know before listing your brand on Mirr.</p>
-    </div>
-    <div class="rv">
-      <div class="faq-item"><button class="faq-q" onclick="tfaq(this)">How does the founding brand commission work?<span class="faq-ic">+</span></button><div class="faq-a">From launch, when a customer purchases through Mirr, Stripe processes the full payment and 92% transfers to your brand account within 2 business days. We keep 8% as founding brands. Standard brands are 12%. Automatic on every transaction — no invoicing, no chasing payments.</div></div>
-      <div class="faq-item"><button class="faq-q" onclick="tfaq(this)">What product photos do I need?<span class="faq-ic">+</span></button><div class="faq-a">Flat-lay images work best — the garment laid flat on a plain surface, or on a hanger against a clean background. No models wearing the item. You'll also submit exact garment dimensions so the fit score works accurately for customers.</div></div>
-      <div class="faq-item"><button class="faq-q" onclick="tfaq(this)">Does listing on Mirr replace my own website?<span class="faq-ic">+</span></button><div class="faq-a">No. Mirr is an additional sales channel — like listing on a marketplace. Your own store stays exactly as it is. Mirr brings you customers who want to try before they buy.</div></div>
-      <div class="faq-item"><button class="faq-q" onclick="tfaq(this)">How does shipping work?<span class="faq-ic">+</span></button><div class="faq-a">From launch: you ship directly to the customer. When a sale is made you receive the order details and shipping address, and fulfil exactly as you would from your own store. Mirr handles payment and commission.</div></div>
-      <div class="faq-item"><button class="faq-q" onclick="tfaq(this)">What about returns?<span class="faq-ic">+</span></button><div class="faq-a">Returns are handled between you and the customer per your policy. If a return results in a refund, the commission on that transaction will be reversed automatically. Mirr is built to reduce wrong-size returns. We don't promise a percentage, because we don't have our own results yet.</div></div>
-      <div class="faq-item"><button class="faq-q" onclick="tfaq(this)">How quickly can my brand go live?<span class="faq-ic">+</span></button><div class="faq-a">Within 3 business days of submitting your product photos and dimensions. Once approved your products are visible to all Mirr shoppers immediately.</div></div>
-      <div class="faq-item"><button class="faq-q" onclick="tfaq(this)">Is there a minimum number of products?<span class="faq-ic">+</span></button><div class="faq-a">No minimum. Start with one product. Most founding brands start with 3–5 best-sellers to test performance before uploading their full catalogue.</div></div>
-    </div>
-  </div>
-</section>
-
-<!-- CTA -->
-<section class="cta" id="cta">
-  <p class="cta-eyebrow">ready to get started?</p>
-  <h2 class="cta-h2"><span class="wordmark">MIR<span class="flip">R</span></span> it.<br><span class="sky">Sell more.</span></h2>
-  <p class="cta-sub">Become a founding brand on Mirr. No monthly fee. No setup cost. 8% founding rate locked for 12 months.</p>
-  <div class="cta-form">
-    <input type="text" name="_gotcha" id="ei-hp" style="position:absolute;left:-9999px" aria-hidden="true" tabindex="-1" autocomplete="off">
-    <input type="email" class="cta-input" autocomplete="email" placeholder="your brand email" id="ei" aria-label="Your brand email">
-    <button class="cta-btn" id="sub-btn" onclick="sub()">GET EARLY ACCESS</button>
-  </div>
-  <p class="cta-note" id="sn" aria-live="polite">We'll reach out within 3 business days to get your brand listed.</p>
-</section>
-
-<!-- SHOPPER WAITLIST -->
-<section class="wlist">
-  <h2 class="wlist-h">Be first in the fitting room</h2>
-  <p class="wlist-sub">Mirr launches soon — leave your email and try on the first drops before anyone else.</p>
-  <form class="wlist-form" id="wl-form" onsubmit="wlSubmit(event)">
-    <input type="hidden" name="type" value="shopper-waitlist">
-    <input type="text" name="_gotcha" style="position:absolute;left:-9999px" aria-hidden="true" tabindex="-1" autocomplete="off">
-    <input type="email" class="cta-input" name="email" id="wl-email" autocomplete="email" placeholder="your email" required aria-label="Your email address">
-    <button class="cta-btn" id="wl-btn" type="submit">JOIN THE WAITLIST</button>
-  </form>
-  <p class="wlist-note" id="wl-note" role="alert"></p>
-  <p class="wlist-done" id="wl-done" role="status">You're on the list.</p>
-</section>
-
-<!-- MIRR REWARDS — early-access capture only; the points programme itself
-     is not built and cannot be until purchases are detectable (Stripe
-     Connect webhooks). Schema scaffolding lives in /rewards-schema.json. -->
-<section class="rwd">
-  <div class="rwd-card">
-    <div class="rwd-eyebrow">MIRR REWARDS — COMING SOON</div>
-    <h2 class="rwd-h">Get rewarded for shopping through Mirr.</h2>
-    <p class="rwd-sub">A points program for purchases made through Mirr is in the works. Join early and you'll be first to start earning when it launches.</p>
-    <form class="rwd-form" id="rwd-form" onsubmit="rwSubmit(event)">
-      <input type="hidden" name="type" value="rewards-early-access">
-      <input type="text" name="_gotcha" style="position:absolute;left:-9999px" aria-hidden="true" tabindex="-1" autocomplete="off">
-      <input type="email" class="cta-input" name="email" id="rwd-email" autocomplete="email" placeholder="your email" required aria-label="Your email address">
-      <button class="cta-btn" id="rwd-btn" type="submit">JOIN EARLY</button>
     </form>
-    <p class="rwd-note" id="rwd-note" role="alert"></p>
-    <p class="rwd-done" id="rwd-done" role="status">You're in — we'll email you when Rewards launches.</p>
+    <p class="join-note" id="join-note" role="status" aria-live="polite">One email when we open. Nothing else.</p>
+    </div>
   </div>
 </section>
 
@@ -1229,29 +480,28 @@ document.getElementById('nav-mobile-panel').addEventListener('keydown', function
       <div class="footer-tagline">try it on. buy with confidence.</div>
     </div>
     <div>
-      <div class="footer-col-head">PLATFORM</div>
+      <div class="footer-col-head">SHOPPERS</div>
       <div class="footer-links">
         <a href="#how">How it works</a>
-        <a href="#brands">For brands</a>
-        <a href="#fitting">The experience</a>
-        <a href="/brand-demo">Live demo</a>
-        <a href="#model">Our model</a>
+        <a href="/brand-demo">Try it on</a>
+        <a href="/how-to-measure">How to measure</a>
+        <a href="/about">About Mirr</a>
       </div>
     </div>
     <div>
-      <div class="footer-col-head">COMPANY</div>
+      <div class="footer-col-head">BRANDS</div>
       <div class="footer-links">
-        <a href="/about">About Mirr</a>
-        <a href="/founding-brands">Founding brands</a>
-        <span class="footer-link-disabled" title="Coming soon">Press <span class="footer-soon">(soon)</span></span>
-        <span class="footer-link-disabled" title="Coming soon">Careers <span class="footer-soon">(soon)</span></span>
+        <a href="/for-brands">For brands</a>
+        <a href="/founding-brands">Founding offer</a>
+        <a href="/list-your-brand">List your brand</a>
+        <a href="/submit-products">Submit products</a>
       </div>
     </div>
     <div>
       <div class="footer-col-head">CONTACT</div>
       <div class="footer-links">
         <a href="/contact">hello@trymirr.com</a>
-        <a href="#faq">FAQ</a>
+        <a href="#join">Hear when we open</a>
       </div>
     </div>
   </div>
@@ -1365,169 +615,32 @@ document.getElementById('nav-mobile-panel').addEventListener('keydown', function
   io.observe(fd.querySelector('.fd-stage'));
 })();
 
-// Reveal
-const ro=new IntersectionObserver((es)=>{
-  es.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('vi'),i*70);ro.unobserve(e.target)}});
-},{threshold:.07});
-document.querySelectorAll('.rv,.rvl').forEach(el=>ro.observe(el));
-
-// Count up
-const co=new IntersectionObserver(es=>{
-  es.forEach(e=>{
-    if(!e.isIntersecting)return;
-    const el=e.target,t=+el.dataset.count,p=el.dataset.prefix||'',s=el.dataset.suffix||'';
-    let c=0;
-    const ti=setInterval(()=>{c=Math.min(c+t/50,t);el.textContent=p+Math.round(c)+s;if(c>=t)clearInterval(ti)},28);
-    co.unobserve(el);
+// Sign-up — the page's only form. Same shared Formspree inbox as the rest of
+// the site; `type` says whether it's a shopper or a brand.
+(function() {
+  var form = document.getElementById('join-form'), note = document.getElementById('join-note'), btn = document.getElementById('join-btn');
+  var hint = note.textContent;
+  function say(text, cls) { note.className = 'join-note' + (cls ? ' ' + cls : ''); note.textContent = text; }
+  function isBrand() { return form.elements.type.value === 'brand-interest'; }
+  form.addEventListener('change', function(ev) {
+    if (ev.target.name === 'type') say(isBrand() ? "We'll be in touch within 3 business days." : hint);
   });
-},{threshold:.5});
-document.querySelectorAll('[data-count]').forEach(el=>co.observe(el));
-
-// FAQ
-function tfaq(btn){
-  const item=btn.parentElement,open=item.classList.contains('op');
-  document.querySelectorAll('.faq-item').forEach(i=>i.classList.remove('op'));
-  if(!open)item.classList.add('op');
-}
-
-// Submit
-function sub(){
-  const e=document.getElementById('ei').value,n=document.getElementById('sn'),btn=document.getElementById('sub-btn');
-  if(!e||!e.includes('@')||!e.includes('.')){n.textContent='Please enter a valid email address.';n.style.color='var(--rose-text)';return}
-  if(btn){btn.disabled=true;btn.textContent='SENDING...'}
-  fetch('https://formspree.io/f/xvznvrdo',{
-    method:'POST',
-    headers:{'Content-Type':'application/json','Accept':'application/json'},
-    body:JSON.stringify({
-      _gotcha:document.getElementById('ei-hp').value,
-      brand_email:e,
-      source:'Homepage early access form',
-      submitted_at:new Date().toLocaleString('en-AU',{timeZone:'Australia/Melbourne'}),
-      _subject:'Early Access Request — '+e
-    })
-  }).then(function(res){
-    if(!res.ok)throw new Error('Formspree returned '+res.status);
-    n.textContent="✓ You're on the list. We'll be in touch within 3 business days.";
-    n.style.color='var(--sky-text)';
-    document.getElementById('ei').value='';
-    if(btn){btn.disabled=false;btn.textContent='GET EARLY ACCESS'}
-  }).catch(function(){
-    n.textContent='Something went wrong — please email hello@trymirr.com directly.';
-    n.style.color='var(--rose-text)';
-    if(btn){btn.disabled=false;btn.textContent='GET EARLY ACCESS'}
+  form.addEventListener('submit', function(ev) {
+    ev.preventDefault();
+    var brand = isBrand(), data = new FormData(form);
+    data.append('_subject', brand ? 'Brand interest from the homepage' : 'Shopper sign-up from the homepage');
+    btn.disabled = true; btn.textContent = 'Sending';
+    fetch('https://formspree.io/f/xvznvrdo', { method: 'POST', headers: { 'Accept': 'application/json' }, body: data })
+      .then(function(res) {
+        if (!res.ok) throw new Error('Formspree returned ' + res.status);
+        form.hidden = true;
+        say(brand ? "Thanks. We'll be in touch within 3 business days." : "You're on the list. We'll email you when Mirr opens.", 'ok');
+      }).catch(function() {
+        btn.disabled = false; btn.textContent = 'Sign up';
+        say("That didn't send. Please try again, or email hello@trymirr.com.", 'err');
+      });
   });
-}
-
-// Shopper waitlist
-function wlSubmit(ev){
-  ev.preventDefault();
-  const form=document.getElementById('wl-form'),
-        note=document.getElementById('wl-note'),
-        btn=document.getElementById('wl-btn');
-  btn.disabled=true;btn.textContent='JOINING...';
-  fetch('https://formspree.io/f/xvznvrdo',{
-    method:'POST',
-    headers:{'Accept':'application/json'},
-    body:new FormData(form)
-  }).then(function(res){
-    if(!res.ok)throw new Error('Formspree returned '+res.status);
-    form.style.display='none';
-    note.style.display='none';
-    document.getElementById('wl-done').style.display='block';
-  }).catch(function(){
-    note.textContent='Something went wrong — please email hello@trymirr.com directly.';
-    btn.disabled=false;btn.textContent='JOIN THE WAITLIST';
-  });
-}
-
-// Mirr Rewards early access — capture only; no points logic exists yet
-function rwSubmit(ev){
-  ev.preventDefault();
-  const form=document.getElementById('rwd-form'),
-        note=document.getElementById('rwd-note'),
-        btn=document.getElementById('rwd-btn');
-  btn.disabled=true;btn.textContent='JOINING...';
-  fetch('https://formspree.io/f/xvznvrdo',{
-    method:'POST',
-    headers:{'Accept':'application/json'},
-    body:new FormData(form)
-  }).then(function(res){
-    if(!res.ok)throw new Error('Formspree returned '+res.status);
-    form.style.display='none';
-    note.style.display='none';
-    document.getElementById('rwd-done').style.display='block';
-  }).catch(function(){
-    note.textContent='Something went wrong — please email hello@trymirr.com directly.';
-    note.style.display='block';
-    btn.disabled=false;btn.textContent='JOIN EARLY';
-  });
-}
-
-// ── LAUNCH NOTIFY (Sprint 68) ──
-// Uses the site's established shared Formspree form (same inline-key model
-// as every other capture on this page). William: to keep the launch list in
-// its own Formspree inbox, create a new form at formspree.io and put its ID
-// here. If this is ever set to the 'YOUR_FORM_ID' placeholder instead, the
-// whole block hides itself — a broken capture never ships.
-var FORMSPREE_NOTIFY_ID = 'xvznvrdo';
-var NOTIFY_KEY = 'mirr-launch-notify';
-
-function notifyInit() {
-  var block = document.getElementById('notify-block');
-  if (!block) return;
-  if (!FORMSPREE_NOTIFY_ID || /YOUR_FORM_ID/i.test(FORMSPREE_NOTIFY_ID)) {
-    block.style.display = 'none';
-    return;
-  }
-  block.style.display = 'block';
-  var done = false;
-  try { done = localStorage.getItem(NOTIFY_KEY) === '1'; } catch (e) { /* confirm shows per-visit only */ }
-  if (done) notifyConfirm();
-}
-
-function notifyConfirm() {
-  document.getElementById('notify-form').style.display = 'none';
-  var note = document.getElementById('notify-note');
-  note.style.color = 'var(--sky-text)';
-  // Clear-then-set so the live region announces reliably (Sprint 41).
-  note.textContent = '';
-  setTimeout(function() { note.textContent = "✓ You're on the list — one email, at launch."; }, 50);
-}
-
-function notifySubmit(ev) {
-  ev.preventDefault();
-  var email = document.getElementById('notify-email').value.trim();
-  var note = document.getElementById('notify-note');
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    note.style.color = 'var(--rose-text)';
-    note.textContent = '';
-    setTimeout(function() { note.textContent = 'Please enter a valid email address.'; }, 50);
-    return;
-  }
-  var btn = document.getElementById('notify-btn');
-  btn.disabled = true;
-  fetch('https://formspree.io/f/' + FORMSPREE_NOTIFY_ID, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-    body: JSON.stringify({
-      type: 'launch-notify',
-      email: email,
-      _gotcha: document.querySelector('#notify-form input[name="_gotcha"]').value,
-      _subject: 'Launch notify signup — ' + email
-    })
-  }).then(function(res) {
-    if (!res.ok) throw new Error('Formspree returned ' + res.status);
-    try { localStorage.setItem(NOTIFY_KEY, '1'); } catch (e) { /* confirm shows this visit only */ }
-    notifyConfirm();
-  }).catch(function() {
-    btn.disabled = false;
-    note.style.color = 'var(--rose-text)';
-    note.textContent = '';
-    setTimeout(function() { note.textContent = 'Something went wrong — please email hello@trymirr.com directly.'; }, 50);
-  });
-}
-
-notifyInit();
+})();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "c6fb28a3de5848c8837eaa3d8495d031"}'></script><!-- End Cloudflare Web Analytics -->
 </body>
