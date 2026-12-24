@@ -116,7 +116,7 @@ What the brand gets:
 - No monthly fee, no setup cost, no per-try-on charge, no lock-in
   contract, no exit fee.
 - First input on the roadmap and permanent founding recognition.
-- From launch: 92% of every sale via Stripe within 2 business days —
+- From launch: 92% of every sale, paid through Stripe —
   future-tensed because checkout is not live yet, and we say so.
 
 ---
