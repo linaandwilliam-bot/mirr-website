@@ -433,22 +433,10 @@ document.getElementById('nav-mobile-panel').addEventListener('keydown', function
   </div>
 </section>
 
-<!-- WHERE WE'RE AT -->
-<section class="sec">
-  <div class="in split top">
-    <h2 class="h2">Mirr is new. Here's where we're at.</h2>
-    <div>
-      <p class="p">The try-on works today, and you can use it on our example store. The shop isn't open yet, and we're looking for our first 20 brands.</p>
-      <p class="p">We're also working on a version of Mirr that brands can add to their own websites, so you can try things on wherever you already shop. It isn't ready yet.</p>
-      <p class="p">The photo shows the look. The numbers show the fit. Neither is a guarantee, and we don't have our own results on returns yet. When we do, we'll share them.</p>
-    </div>
-  </div>
-</section>
-
 <!-- SIGN-UP — the page's only form -->
-<section class="sec tint join" id="join">
+<section class="sec join" id="join">
   <div class="in split top">
-    <h2 class="h2">Hear when Mirr opens</h2>
+    <h2 class="h2">Stay in touch with Mirr</h2>
     <div>
     <form id="join-form">
       <input class="hp" type="text" name="_gotcha" aria-hidden="true" tabindex="-1" autocomplete="off">
@@ -463,7 +451,7 @@ document.getElementById('nav-mobile-panel').addEventListener('keydown', function
         <button class="btn" id="join-btn" type="submit">Sign up</button>
       </div>
     </form>
-    <p class="join-note" id="join-note" role="status" aria-live="polite">One email when we open. Nothing else.</p>
+    <p class="join-note" id="join-note" role="status" aria-live="polite">We'll email you when new brands arrive. Nothing else.</p>
     </div>
   </div>
 </section>
@@ -501,7 +489,7 @@ document.getElementById('nav-mobile-panel').addEventListener('keydown', function
       <div class="footer-col-head">CONTACT</div>
       <div class="footer-links">
         <a href="/contact">hello@trymirr.com</a>
-        <a href="#join">Hear when we open</a>
+        <a href="#join">Get updates</a>
       </div>
     </div>
   </div>
@@ -634,7 +622,7 @@ document.getElementById('nav-mobile-panel').addEventListener('keydown', function
       .then(function(res) {
         if (!res.ok) throw new Error('Formspree returned ' + res.status);
         form.hidden = true;
-        say(brand ? "Thanks. We'll be in touch within 3 business days." : "You're on the list. We'll email you when Mirr opens.", 'ok');
+        say(brand ? "Thanks. We'll be in touch within 3 business days." : "You're on the list. We'll email you when new brands arrive.", 'ok');
       }).catch(function() {
         btn.disabled = false; btn.textContent = 'Sign up';
         say("That didn't send. Please try again, or email hello@trymirr.com.", 'err');
