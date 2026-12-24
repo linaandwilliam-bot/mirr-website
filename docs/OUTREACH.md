@@ -31,7 +31,7 @@ aloud to the brand's face, cut it.
 > marketplace where a shopper sees your actual garment on their own body,
 > and checks the fit against its real measurements, before they buy.
 > It's pre-launch, but the try-on is real and you can watch it work in
-> about 60 seconds, no signup: trymirr.com/for-brands.
+> a couple of minutes, no signup: trymirr.com/for-brands.
 > We're onboarding our first twenty brands at 8% commission, locked for
 > 12 months, with no fees of any kind and no lock-in.
 > The honest reason I'm writing: what do size-and-fit returns actually
