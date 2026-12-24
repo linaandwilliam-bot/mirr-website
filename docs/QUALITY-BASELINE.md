@@ -158,7 +158,8 @@ finding:
 8. ~~Unsupported returns-reduction claim.~~ **RESOLVED in Sprint 102
    (2026-11-17).** index's "What about returns?" FAQ asserted "The goal
    of Mirr is to significantly reduce returns — customers who try on
-   before buying are far more confident." There is no field evidence for
+   before buying are far more confident." [The next sentence is WRONG,
+   corrected in Sprint 106 below.] There is no field evidence for
    that, for any virtual try-on product: a systematic review of 69 VTO
    studies (https://www.mdpi.com/2076-3417/14/24/11839) found no field
    research measuring actual return rates — the literature measures
@@ -191,6 +192,39 @@ finding:
      eliminates, never an industry percentage …)". The templates never
      made the claim and are unchanged.
 
+   **Correction (Sprint 106, 2026-12-24).** The statement above that no
+   field research measures returns was wrong, and Sprint 102's public
+   copy repeated it ("the published research on virtual try-on measures
+   shopper intent, not actual return rates"). Field evidence exists:
+   Gallino, S. & Moreno, A. (2018), "The Value of Fit Information in
+   Online Retail: Evidence from a Randomized Field Experiment",
+   *Manufacturing & Service Operations Management* 20(4), 767–787,
+   doi:10.1287/msom.2017.0686. It ran randomized field experiments with an
+   online apparel retailer's virtual fitting tool (fit information and
+   size recommendations) and measured real customer behaviour. Its
+   abstract reports higher conversion and order value and lower
+   fulfillment costs from returns and home try-on. (Checked against the
+   Crossref record and abstract; the publisher's full text was not
+   reachable, and the abstract states no return rate as such.) No
+   percentage from it is quoted anywhere, deliberately: it measures
+   another retailer's tool, not Mirr.
+   Sprint 106 therefore removed every claim about what "the published
+   research" shows, and every promise to report "fit data", which Mirr
+   does not report to brands. What it can show a brand today is try-on
+   and buy-click counts. Now:
+   - index.html returns FAQ, visible `.faq-a` AND FAQPage JSON-LD (kept
+     byte-identical): the answer ends "Mirr is built to reduce wrong-size
+     returns. We don't promise a percentage, because we don't have our
+     own results yet."
+   - for-brands.html: the second THE PROBLEM paragraph now reads "We
+     won't put a percentage on that either, because we don't have our own
+     results yet. What we will do is show you how many shoppers try on
+     your garments and click through to buy."
+   - docs/OUTREACH.md locked language: "try-on and buy-click counts", no
+     "fit data".
+   The reason for quoting no percentage is now *we have no results of our
+   own*, not *nobody has measured it*. Keep it that way.
+
    **Deliberately left alone:** about.html "brands deserve fewer returns"
    and the value titled "Fewer returns is good for everyone" — statements
    of intent on a page about motivation, not claims of proven effect; and
@@ -198,9 +232,10 @@ finding:
    and describes the *problem*, not Mirr's effect on it.
 
    **Do not reinstate the old claim** — or any percentage or "significantly
-   reduces returns" wording — without field evidence of actual return
-   rates (ideally Mirr's own per-brand data). The ambition is unchanged;
-   the claim waits for the numbers.
+   reduces returns" wording — without Mirr's own measured per-brand
+   return data. Someone else's published result, Gallino & Moreno
+   included, is not Mirr's result. The ambition is unchanged; the claim
+   waits for the numbers.
 
 ## Performance notes (recorded, not in scope to fix)
 
