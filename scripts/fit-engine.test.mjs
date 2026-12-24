@@ -297,6 +297,26 @@ let emptyThrew = false;
 try { recommendSize(TEE, {}); } catch (e) { emptyThrew = true; }
 assert(emptyThrew, 'missing: recommendSize throws on an empty measurements object');
 
+// ── Sprint 108: tightness guard ──
+// A big chest with a slim waist used to be averaged into a size far too tight.
+{
+  const BROAD = { height: 178, chest: 118, waist: 88, hips: 104, inseam: 81 };
+  eq(recommendSize(JACKET, BROAD).size, 'XL', 'guard: broad chest gets XL, not the 14cm-tight M');
+  eq(recommendSize(JACKET, BROAD, ['S', 'M', 'L']).size, 'L', 'guard: least tight STOCKED size when none is wearable');
+  eq(recommendSize(JACKET, { height: 165, chest: 110, waist: 89, hips: 112 }).size === 'M', false, 'guard: 6cm-tight M not picked when a roomier size exists');
+  const tight = (p, m, s) => {
+    const d = gradeDims(p.dims, SIZE_STEPS.indexOf(s) - 2), min = FIT_EASE[p.fit].min;
+    return Math.max(0, ...['chest', 'waist', 'hips'].filter((k) => d[k] != null).map((k) => min - (2 * d[k] - m[k])));
+  };
+  let needless = 0;
+  for (const p of [TEE, SHORTS, JACKET]) for (let c = 80; c <= 130; c += 2) for (let drop = 4; drop <= 28; drop += 4) {
+    const m = { height: 178, chest: c, waist: c - drop, hips: c + 2, inseam: 81 };
+    const t = tight(p, m, recommendSize(p, m).size);
+    if (t > 4 && SIZE_STEPS.some((s) => tight(p, m, s) < t)) needless++;
+  }
+  eq(needless, 0, 'guard: never needlessly more than 4cm tight, across a body grid');
+}
+
 // ── Summary — ALWAYS the last statements in this file ──
 const total = passed + failures.length;
 if (failures.length > 0) {

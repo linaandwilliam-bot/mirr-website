@@ -65,6 +65,26 @@ function computeFit(product, mcm, sizeLabel) {
 // never have XS recommended. Anything else (omitted, empty array, garbage,
 // no valid entries) falls back to the full range; this never throws, and
 // with the parameter omitted the behaviour is identical to before.
+//
+// Tightness guard (Sprint 108): the overall score is an average, so a loose
+// waist could hide a chest far too small to wear, and the near-tie rule then
+// pulled the pick back to the sample size. If the pick is more than TIGHT_LIMIT
+// cm under its ease band anywhere, choose the best-scoring size that is not;
+// if every size is, choose the least tight. Otherwise the pick is unchanged.
+var TIGHT_LIMIT = 4; // cm; a Mirr heuristic, to be checked by the garment test
+
+function tightestCm(product, mcm, sizeLabel) {
+  var d = gradeDims(product.dims, SIZE_STEPS.indexOf(sizeLabel) - SIZE_STEPS.indexOf(product.sample_size || 'M'));
+  var isBottom = product.tryon_cat === 'lowerbody', worst = 0;
+  ['chest', 'waist', 'hips'].forEach(function (k) {
+    if (d[k] == null || (k === 'chest' && isBottom)) return;
+    var fit = k === 'waist' && isBottom ? (product.fit || 'fitted') : (product.fit || 'regular');
+    var under = (FIT_EASE[fit] || FIT_EASE.regular).min - (d[k] * 2 - mcm[k]);
+    if (under > worst) worst = under;
+  });
+  return worst;
+}
+
 function recommendSize(product, mcm, allowedSizes) {
   var pool = SIZE_STEPS;
   if (Array.isArray(allowedSizes)) {
@@ -82,7 +102,15 @@ function recommendSize(product, mcm, allowedSizes) {
   // sample cut — don't send a usual-M shopper to XS over a 2-point model edge.
   var cand = results.filter(function (r) { return r.overall >= top - 3; });
   cand.sort(function (a, b) { return a.dist - b.dist || b.overall - a.overall; });
-  return { size: cand[0].size, overall: cand[0].overall };
+  var pick = cand[0];
+  if (tightestCm(product, mcm, pick.size) > TIGHT_LIMIT) {
+    results.forEach(function (r) { r.tight = tightestCm(product, mcm, r.size); });
+    var wearable = results.filter(function (r) { return r.tight <= TIGHT_LIMIT; });
+    pick = wearable.length
+      ? wearable.sort(function (a, b) { return b.overall - a.overall || a.dist - b.dist; })[0]
+      : results.sort(function (a, b) { return a.tight - b.tight || b.overall - a.overall; })[0];
+  }
+  return { size: pick.size, overall: pick.overall };
 }
 // ── end fit engine ─────────────────────────────────────────────────────
 

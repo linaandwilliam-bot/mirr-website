@@ -1293,7 +1293,7 @@ document.getElementById('nav-mobile-panel').addEventListener('keydown', function
     if (w) notes.push('waist ' + w);
     var len = d.length - m.height * 0.40;
     if (Math.abs(len) > 5) notes.push('length about ' + Math.round(Math.abs(len)) + ' cm ' + (len > 0 ? 'long' : 'short'));
-    var lead = size === best ? 'Best size: ' + size + '.' : 'Size ' + size + ' (best is ' + best + ').';
+    var lead = size === best ? (tightestCm(g, m, size) > TIGHT_LIMIT ? 'Closest size: ' : 'Best size: ') + size + '.' : 'Size ' + size + ' (best is ' + best + ').';
     var text = notes.length ? notes.join(', ') + '.' : 'chest, waist and length all sit right.';
     return '<strong>' + lead + '</strong> ' + text.charAt(0).toUpperCase() + text.slice(1);
   }
