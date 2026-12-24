@@ -554,46 +554,38 @@ footer{background:var(--paper);border-top:1px solid var(--line);padding:52px 48p
 }
 
 
-/* ── HERO RIGHT — INTERACTIVE TRY-ON DEMO ── */
-.hero-right{background:var(--cream);border-left:1px solid var(--line);position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 36px}
-.hero-demo{width:100%;max-width:340px}
-.hero-demo-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px}
-.hero-demo-label{font-size:10px;letter-spacing:.2em;color:var(--ink4)}
-.hero-demo-live{display:flex;align-items:center;gap:6px;font-size:10px;letter-spacing:.1em;color:var(--sky)}
-.hero-demo-live-dot{width:6px;height:6px;border-radius:50%;background:var(--sky);animation:blk 2s infinite}
+/* ── HERO RIGHT — INTERACTIVE FIT DEMO (Sprint 107) ── */
+.hero-right{background:var(--cream);border-left:1px solid var(--line);position:relative;overflow:hidden;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:40px 32px}
 @keyframes blk{0%,100%{opacity:1}50%{opacity:.3}}
-
-/* PRODUCT CARD IN HERO */
-.hero-product{background:var(--white);border:1px solid var(--line);border-radius:8px;overflow:hidden;margin-bottom:16px}
-.hero-product-img{width:100%;aspect-ratio:4/3;object-fit:cover;background:var(--cream);display:block}
-.hero-product-info{padding:12px 14px;display:flex;align-items:center;justify-content:space-between}
-.hero-product-name{font-size:12px;color:var(--ink);font-weight:400}
-.hero-product-price{font-family:var(--font-mono);font-size:13px;color:var(--ink);font-weight:500}
-
-/* TRY-ON RESULT CARD */
-.hero-result{background:var(--white);border:1px solid var(--line);border-radius:8px;padding:14px;margin-bottom:16px}
-.hero-result-label{font-size:9px;letter-spacing:.16em;color:var(--sky);margin-bottom:10px;display:flex;align-items:center;gap:6px}
-.hero-result-label::before{content:"";width:12px;height:.5px;background:var(--sky);display:inline-block}
-.hero-result-photos{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
-.hero-result-photo{aspect-ratio:3/4;border-radius:5px;overflow:hidden;position:relative;background:var(--cream)}
-.hero-result-photo img{width:100%;height:100%;object-fit:cover;display:block}
-.hero-result-photo-tag{position:absolute;bottom:0;left:0;right:0;font-size:8px;letter-spacing:.1em;color:rgba(255,255,255,.9);background:rgba(0,0,0,.3);padding:4px;text-align:center}
-.hero-result-mirr-badge{position:absolute;top:6px;right:6px;background:var(--sky);color:var(--white);font-size:7px;letter-spacing:.1em;padding:2px 6px;border-radius:999px}
-
-/* FIT BARS */
-.hero-fit-bars{display:flex;flex-direction:column;gap:5px}
-.hero-fit-row{display:flex;align-items:center;gap:8px}
-.hero-fit-name{font-size:10px;color:var(--ink3);width:42px;flex:none}
-.hero-fit-track{flex:1;height:3px;background:var(--line);border-radius:3px;overflow:hidden}
-.hero-fit-fill{height:100%;border-radius:3px;transition:width 1s ease}
-.hero-fit-fill.g{background:var(--brand)}
-.hero-fit-fill.b{background:var(--sky)}
-.hero-fit-pct{font-family:var(--font-mono);font-size:10px;color:var(--sky-text);width:32px;text-align:right;flex:none}
-
-/* OVERALL SCORE */
-.hero-score{display:flex;align-items:center;justify-content:space-between;padding:10px 12px;background:var(--paper);border-radius:5px;margin-top:10px}
-.hero-score-label{font-size:10px;color:var(--ink3);letter-spacing:.08em}
-.hero-score-num{font-family:var(--font-serif);font-size:24px;font-weight:500;color:var(--sky);line-height:1}
+.fd{position:relative;z-index:1;width:100%;max-width:640px;display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);background:var(--white);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.fd-stage{position:relative;min-width:0;overflow:hidden;background:#D5E6E9}
+.fd-img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:46% 30%;display:block}
+.fd-look{clip-path:inset(0 0 100% 0);transition:clip-path 1.1s cubic-bezier(.6,0,.2,1)}
+.fd[data-look="jacket"] .fd-look[data-look="jacket"],.fd[data-look="crew"] .fd-look[data-look="crew"]{clip-path:inset(0 0 0 0);z-index:1}
+.fd-tag{position:absolute;left:12px;bottom:12px;z-index:3;background:rgba(253,252,250,.92);color:var(--ink);font-family:var(--font-mono);font-size:11px;letter-spacing:.06em;padding:6px 10px;border-radius:4px}
+.fd-lines{position:absolute;inset:0;z-index:2;opacity:0;transition:opacity .4s}
+.fd.measuring .fd-lines{opacity:1}
+.fd-line{position:absolute;left:22%;width:46%;border-top:2px solid var(--sky-text)}
+.fd-l-chest{top:36%}.fd-l-waist{top:58%}
+.fd-vline{position:absolute;top:9%;bottom:0;left:80%;border-left:2px solid var(--sky-text)}
+.fd-lines b{position:absolute;background:var(--sky-text);color:var(--white);font:500 12px var(--font-mono);padding:4px 8px;border-radius:4px;white-space:nowrap}
+.fd-line b{left:50%;top:0;transform:translate(-50%,-50%)}
+.fd-vline b{top:46%;left:0;transform:translate(-50%,-50%)}
+.fd-panel{padding:20px;min-width:0}
+.fd-label{font-size:11px;letter-spacing:.1em;color:var(--ink3);margin:16px 0 8px}
+.fd-label:first-child{margin-top:0}
+.fd-looks,.fd-sizes{display:flex;gap:6px}
+.fd-btn,.fd-size{flex:1;min-width:0;min-height:44px;border:1px solid var(--line);background:var(--white);color:var(--ink2);border-radius:4px;cursor:pointer;font-family:var(--font-sans);font-size:12px;padding:0 4px}
+.fd-btn[aria-pressed="true"],.fd-size[aria-pressed="true"]{border-color:var(--sky-text);background:var(--sky-bg);color:var(--sky-text);font-weight:500}
+.fd-size{min-height:50px;line-height:1.35}
+.fd-size span{display:block;font-family:var(--font-mono);font-size:11px}
+.fd-row{display:grid;grid-template-columns:48px 1fr 54px;align-items:center;gap:8px;font-size:12px;color:var(--ink2);min-height:36px}
+.fd-row input{width:100%;min-width:0;height:36px;accent-color:var(--sky-text);cursor:pointer;margin:0}
+.fd-row output{font-family:var(--font-mono);text-align:right;color:var(--ink)}
+.fd-verdict{font-size:13px;line-height:1.55;color:var(--ink);margin:12px 0 14px;min-height:4.65em}
+.fd-verdict strong{font-weight:500;color:var(--sky-text)}
+.fd-note{font-size:11px;line-height:1.5;color:var(--ink3);margin-top:10px}
+.hero-mirr-btn.fd-cta{background:var(--sky-text);text-decoration:none;min-height:44px;text-align:center}
 
 /* MIRROR IT BUTTON */
 .hero-mirr-btn{width:100%;background:var(--sky);color:var(--white);border:none;padding:12px;font-family:var(--font-sans);font-size:11px;letter-spacing:.1em;font-weight:500;cursor:pointer;border-radius:4px;transition:opacity .2s;display:flex;align-items:center;justify-content:center;gap:8px}
@@ -602,29 +594,20 @@ footer{background:var(--paper);border-top:1px solid var(--line);padding:52px 48p
 
 /* NOISE TEXTURE OVERLAY */
 .hero-right::after{content:"";position:absolute;inset:0;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.03'/%3E%3C/svg%3E");pointer-events:none;z-index:0}
-.hero-demo{position:relative;z-index:1}
 
-@media(max-width:860px){
-  .hero{grid-template-columns:1fr}
-  .hero-right{display:none}
+@media(max-width:1180px) and (min-width:961px){
+  .fd{grid-template-columns:1fr;max-width:380px}
+  .fd-stage{aspect-ratio:1/1.05}
 }
-
-
-/* HERO DEMO STATES */
-.hd-state{animation:fadeIn .3s ease}
-@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
-.hd-size{width:36px;height:36px;border:.5px solid var(--line);border-radius:4px;display:flex;align-items:center;justify-content:center;font-family:var(--font-mono);font-size:11px;color:var(--ink3);cursor:pointer}
-.hd-size-active{border-color:var(--sky);background:var(--sky-bg);color:var(--sky)}
-.hd-upload-bar{height:3px;background:var(--line);border-radius:3px;overflow:hidden}
-.hd-upload-fill{height:100%;background:var(--sky);border-radius:3px;width:0%;transition:width .1s linear}
-.hd-spinner{width:36px;height:36px;border:3px solid var(--line2);border-top:3px solid var(--sky);border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 14px}
-@keyframes spin{to{transform:rotate(360deg)}}
-.hd-proc-step{display:flex;align-items:center;gap:8px;font-size:11px;color:var(--ink4);padding:3px 0;transition:color .3s}
-.hd-proc-step.done{color:var(--brand)}
-.hd-proc-step.active{color:var(--sky-text)}
-.hd-proc-dot{width:5px;height:5px;border-radius:50%;background:var(--line);flex:none;transition:background .3s}
-.hd-proc-step.done .hd-proc-dot{background:var(--brand)}
-.hd-proc-step.active .hd-proc-dot{background:var(--sky);animation:blk 1s infinite}
+@media(max-width:960px){
+  .hero-right{border-left:none;border-top:1px solid var(--line);padding:28px 20px}
+}
+@media(max-width:600px){
+  .fd{grid-template-columns:1fr}
+  .fd-stage{aspect-ratio:1/1.05}
+  .fd-row{min-height:44px;grid-template-columns:52px 1fr 60px;font-size:14px}
+  .fd-btn{font-size:13px}
+}
 
 /* Keyboard focus — visible outline for tab navigation (a11y) */
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible,[tabindex]:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
@@ -639,14 +622,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,te
 
 /* Reduced motion — honor the OS preference (WCAG 2.3.3). Additive overrides
    only: decorative animation stops in its resting (visible) state,
-   scroll-reveals render immediately, and the hero-demo's simulated loading
-   still reads through its step list and bar without spin or fade. */
+   scroll-reveals render immediately, and the hero fit demo opens on its
+   finished result instead of playing the change of clothes. */
 @media (prefers-reduced-motion: reduce){
   html:focus-within{scroll-behavior:auto}
-  .mirror-dot,.live-dot,.hero-demo-live-dot,.marquee-inner,
-  .hd-state,.hd-spinner,.hd-proc-step.active .hd-proc-dot{animation:none}
+  .mirror-dot,.live-dot,.marquee-inner{animation:none}
   .rv,.rvl{opacity:1;transform:none;transition:none}
-  .hero-fit-fill,.hd-upload-fill{transition:none}
+  .fd-look,.fd-lines{transition:none}
 }
 
 /* == Sprint 93/93.1: mobile floors (inputs >=16px, text >=11px) + 44px hit areas at ALL widths == */
@@ -725,6 +707,7 @@ input,textarea,select{font-size:16px !important}
 
 <div id="nav" data-variant="home"><noscript><div style="padding:14px 24px;border-bottom:1px solid var(--line);font-size:13px"><a href="/" style="color:var(--sky-text);text-decoration:none">← Mirr home</a></div></noscript></div>
 <script src="/nav.js"></script>
+<script src="/fit-engine.js"></script>
 <div class="nav-mobile-panel" id="nav-mobile-panel" role="dialog" aria-modal="true" aria-label="Site menu">
   <button class="nav-mobile-close" aria-label="Close menu" onclick="closeMobileNav()">✕</button>
   <a href="#how" onclick="closeMobileNav()">How it works</a>
@@ -815,139 +798,41 @@ document.getElementById('nav-mobile-panel').addEventListener('keydown', function
     <div class="hero-stat-source">*NRF 2025 Retail Returns Landscape — blended industry ranges, not Mirr-measured data.</div>
   </div>
 
-  <!-- HERO RIGHT — LIVE TRY-ON DEMO -->
+  <!-- HERO RIGHT — INTERACTIVE FIT DEMO (Sprint 107)
+       Photos: one Unsplash model photo (photo-1669322477549-e1d4cfcefa58) and
+       two real Mirr try-on results made from it on 2026-12-24. All three share
+       one crop, so the garment changes on the same person. Numbers come from
+       /fit-engine.js; the garment measurements are examples. -->
   <div class="hero-right">
-    <div class="hero-demo">
-
-      <div class="hero-demo-head">
-        <div class="hero-demo-label">LIVE DEMO</div>
-        <div class="hero-demo-live"><div class="hero-demo-live-dot"></div>MIRROR IT</div>
+    <div class="fd" id="fd" data-look="jacket">
+      <div class="fd-stage">
+        <img class="fd-img" src="/hero-before.jpg" width="720" height="860" fetchpriority="high" alt="A man standing in a plain white t-shirt, before the try-on">
+        <img class="fd-img fd-look" data-look="jacket" src="/hero-jacket.jpg" width="720" height="860" alt="The same man wearing a rust zip-up jacket, from a real Mirr try-on">
+        <img class="fd-img fd-look" data-look="crew" src="/hero-crew.jpg" width="720" height="860" loading="lazy" alt="The same man wearing a black crew sweatshirt, from a real Mirr try-on">
+        <div class="fd-lines" aria-hidden="true">
+          <span class="fd-line fd-l-chest"><b id="fd-t-chest"></b></span>
+          <span class="fd-line fd-l-waist"><b id="fd-t-waist"></b></span>
+          <span class="fd-vline"><b id="fd-t-height"></b></span>
+        </div>
+        <div class="fd-tag" id="fd-tag">REAL TRY-ON RESULT</div>
       </div>
-
-      <!-- STATE 1: PRODUCT VIEW -->
-      <div id="hd-product" class="hd-state">
-        <div class="hero-product">
-          <img class="hero-product-img" fetchpriority="high" width="600" height="800"
-            src="https://images.unsplash.com/photo-1591047139829-d91aecb6caea?w=600&q=80&fit=crop"
-            onerror="this.onerror=null;this.style.background='var(--cream)'"
-            alt="Camel Zip-Up Jacket">
-          <div class="hero-product-info">
-            <div>
-              <div style="font-size:9px;letter-spacing:.14em;color:var(--ink4);margin-bottom:2px">OUTERWEAR</div>
-              <div class="hero-product-name">Camel Zip-Up Jacket</div>
-            </div>
-            <div class="hero-product-price">$79.99</div>
-          </div>
+      <div class="fd-panel">
+        <div class="fd-label">1. PICK A LOOK</div>
+        <div class="fd-looks" role="group" aria-label="Pick a look">
+          <button type="button" class="fd-btn" data-look="before" aria-pressed="false">Before</button>
+          <button type="button" class="fd-btn" data-look="jacket" aria-pressed="true">Jacket</button>
+          <button type="button" class="fd-btn" data-look="crew" aria-pressed="false">Crew</button>
         </div>
-        <div style="background:var(--white);border:1px solid var(--line);border-radius:6px;padding:12px 14px;margin-bottom:12px">
-          <div style="font-size:10px;letter-spacing:.14em;color:var(--ink4);margin-bottom:8px">SELECT SIZE</div>
-          <div style="display:flex;gap:6px">
-            <div class="hd-size">XS</div><div class="hd-size">S</div>
-            <div class="hd-size hd-size-active">M</div>
-            <div class="hd-size">L</div><div class="hd-size">XL</div>
-          </div>
-        </div>
-        <button class="hero-mirr-btn" onclick="hdStep(1)">MIRROR IT — SEE HOW IT FITS →</button>
+        <div class="fd-label">2. MOVE THE MEASUREMENTS</div>
+        <label class="fd-row" for="fd-chest"><span>Chest</span><input type="range" id="fd-chest" min="80" max="130" value="100"><output id="fd-o-chest" for="fd-chest">100 cm</output></label>
+        <label class="fd-row" for="fd-waist"><span>Waist</span><input type="range" id="fd-waist" min="65" max="125" value="88"><output id="fd-o-waist" for="fd-waist">88 cm</output></label>
+        <label class="fd-row" for="fd-height"><span>Height</span><input type="range" id="fd-height" min="150" max="205" value="178"><output id="fd-o-height" for="fd-height">178 cm</output></label>
+        <div class="fd-label">3. SEE WHICH SIZE FITS</div>
+        <div class="fd-sizes" id="fd-sizes" role="group" aria-label="Fit score by size"></div>
+        <p class="fd-verdict" id="fd-verdict" aria-live="polite"></p>
+        <a class="hero-mirr-btn fd-cta" href="/brand-demo">TRY IT WITH YOUR OWN PHOTO →</a>
+        <p class="fd-note">The photo shows the look. The numbers show the fit. Example garment measurements; scores are a guide, not a guarantee.</p>
       </div>
-
-      <!-- STATE 2: UPLOAD -->
-      <div id="hd-upload" class="hd-state" style="display:none">
-        <div style="border:1.5px dashed var(--sky);border-radius:8px;overflow:hidden;margin-bottom:12px;position:relative;background:var(--paper)">
-          <!-- Person photo reveal on upload -->
-          <div style="position:relative;aspect-ratio:3/4">
-            <img src="https://images.unsplash.com/photo-1488161628813-04466f872be2?w=300&q=80&fit=crop&crop=top" width="300" height="375"
-              onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=300&q=80&fit=crop'"
-              alt="Your photo" id="hd-upload-photo"
-              style="width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .6s">
-            <!-- Overlay that fades out as photo "uploads" -->
-            <div id="hd-upload-overlay" style="position:absolute;inset:0;background:var(--paper);display:flex;flex-direction:column;align-items:center;justify-content:center;transition:opacity .6s">
-              <div style="font-size:28px;margin-bottom:10px">📸</div>
-              <div style="font-size:12px;font-weight:500;color:var(--ink);margin-bottom:4px">Your photo</div>
-              <div style="font-size:10px;color:var(--ink4)">Full-length, plain background</div>
-            </div>
-          </div>
-          <div style="padding:10px 14px;background:var(--white);border-top:1px solid var(--line)">
-            <div class="hd-upload-bar" style="margin-bottom:6px"><div class="hd-upload-fill" id="hd-upload-fill"></div></div>
-            <div style="font-size:10px;color:var(--sky-text);letter-spacing:.08em" id="hd-upload-txt">Uploading...</div>
-          </div>
-        </div>
-        <div style="display:flex;gap:6px;font-size:10px;color:var(--ink4);align-items:flex-start">
-          <div style="width:4px;height:4px;border-radius:50%;background:var(--sky);margin-top:4px;flex:none"></div>
-          Good lighting and a plain background gives the best result
-        </div>
-      </div>
-
-      <!-- STATE 3: PROCESSING -->
-      <div id="hd-processing" class="hd-state" style="display:none">
-        <div style="background:var(--white);border:1px solid var(--line);border-radius:8px;padding:24px;text-align:center;margin-bottom:12px">
-          <div class="hd-spinner"></div>
-          <div style="font-size:13px;font-weight:500;color:var(--ink);margin-bottom:6px">Fitting garment to your photo...</div>
-          <div style="font-size:11px;color:var(--ink4);line-height:1.6;margin-bottom:16px">Placing the jacket on your body using your measurements</div>
-          <div style="display:flex;flex-direction:column;gap:6px;text-align:left">
-            <div class="hd-proc-step" id="hdp1"><div class="hd-proc-dot"></div>Analysing your photo</div>
-            <div class="hd-proc-step" id="hdp2"><div class="hd-proc-dot"></div>Mapping body dimensions</div>
-            <div class="hd-proc-step" id="hdp3"><div class="hd-proc-dot"></div>Fitting garment to your shape</div>
-            <div class="hd-proc-step" id="hdp4"><div class="hd-proc-dot"></div>Calculating fit scores</div>
-          </div>
-        </div>
-      </div>
-
-      <!-- STATE 4: RESULT -->
-      <div id="hd-result" class="hd-state" style="display:none">
-        <div class="hero-result">
-          <div class="hero-result-label">YOUR TRY-ON RESULT</div>
-          <div class="hero-result-photos">
-            <div class="hero-result-photo">
-              <img src="https://images.unsplash.com/photo-1488161628813-04466f872be2?w=300&q=80&fit=crop&crop=top" width="300" height="375"
-                onerror="this.onerror=null;this.src='https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=300&q=80&fit=crop'"
-                alt="Your photo" style="width:100%;height:100%;object-fit:cover;display:block">
-              <div class="hero-result-photo-tag">YOUR PHOTO</div>
-            </div>
-            <div class="hero-result-photo" style="position:relative;overflow:hidden">
-              <!-- Real PixelAPI try-on result (this exact photo + this exact jacket),
-                   hosted in this repo as /hero-tryon.jpg (converted from the
-                   original 486KB PNG to a 47KB JPEG — Sprint 26). The previous
-                   version hot-linked PixelAPI's ephemeral output URL, which they
-                   purged — breaking the hero. Regenerate and re-commit if the
-                   demo changes. -->
-              <img src="/hero-tryon.jpg" width="600" height="750"
-                onerror="this.onerror=null;this.style.display='none'"
-                alt="You wearing the jacket"
-                style="width:100%;height:100%;object-fit:cover;display:block">
-              <div class="hero-result-photo-tag" style="background:rgba(123,174,200,.8)">YOU IN THIS</div>
-              <div class="hero-result-mirr-badge">MIRR IT</div>
-            </div>
-          </div>
-          <div class="hero-fit-bars">
-            <div class="hero-fit-row">
-              <div class="hero-fit-name">Chest</div>
-              <div class="hero-fit-track"><div class="hero-fit-fill g" id="hf-chest" style="width:0%"></div></div>
-              <div class="hero-fit-pct" id="hp-chest">—</div>
-            </div>
-            <div class="hero-fit-row">
-              <div class="hero-fit-name">Waist</div>
-              <div class="hero-fit-track"><div class="hero-fit-fill b" id="hf-waist" style="width:0%"></div></div>
-              <div class="hero-fit-pct" id="hp-waist">—</div>
-            </div>
-            <div class="hero-fit-row">
-              <div class="hero-fit-name">Hips</div>
-              <div class="hero-fit-track"><div class="hero-fit-fill g" id="hf-hips" style="width:0%"></div></div>
-              <div class="hero-fit-pct" id="hp-hips">—</div>
-            </div>
-            <div class="hero-fit-row">
-              <div class="hero-fit-name">Length</div>
-              <div class="hero-fit-track"><div class="hero-fit-fill g" id="hf-length" style="width:0%"></div></div>
-              <div class="hero-fit-pct" id="hp-length">—</div>
-            </div>
-          </div>
-          <div class="hero-score">
-            <div class="hero-score-label">OVERALL FIT</div>
-            <div class="hero-score-num" id="hero-score">—</div>
-          </div>
-        </div>
-        <button class="hero-mirr-btn" onclick="hdReset()">TRY ANOTHER PRODUCT →</button>
-      </div>
-
     </div>
   </div>
 </section>
@@ -1231,7 +1116,7 @@ document.getElementById('nav-mobile-panel').addEventListener('keydown', function
       <div class="fitting-points" style="margin-top:24px">
         <div class="fitting-point"><div class="fitting-dash"></div>Chest, waist, hips, inseam, height — all compared</div>
         <div class="fitting-point"><div class="fitting-dash"></div>Fit score shown per dimension — not just a size guide</div>
-        <div class="fitting-point"><div class="fitting-dash"></div>"Fits perfectly" vs "runs 2cm short for your height"</div>
+        <div class="fitting-point"><div class="fitting-dash"></div>"Sits right" vs "runs 2cm short for your height"</div>
         <div class="fitting-point"><div class="fitting-dash"></div>Measurements saved and reused across every brand</div>
         <div class="fitting-point"><div class="fitting-dash"></div>We haven't found another marketplace that offers this combination</div>
       </div>
@@ -1240,25 +1125,25 @@ document.getElementById('nav-mobile-panel').addEventListener('keydown', function
       <div class="fitting-card">
         <div class="fitting-card-head">
           <span class="fitting-card-title">MIRR — YOUR FIT RESULT</span>
-          <div class="fitting-card-live"><div class="live-dot"></div>ACTIVE</div>
+          <div class="fitting-card-live"><div class="live-dot"></div>EXAMPLE</div>
         </div>
         <div style="padding:12px 22px;border-bottom:1px solid var(--line2);font-size:10px;color:var(--ink4);letter-spacing:.1em">YOUR MEASUREMENTS</div>
         <div class="mrow"><span class="mkey">Height</span><input class="minput" value="178 cm" readonly aria-label="Height — example value"></div>
-        <div class="mrow"><span class="mkey">Chest</span><input class="minput" value="96 cm" readonly aria-label="Chest — example value"></div>
-        <div class="mrow"><span class="mkey">Waist</span><input class="minput" value="82 cm" readonly aria-label="Waist — example value"></div>
+        <div class="mrow"><span class="mkey">Chest</span><input class="minput" value="100 cm" readonly aria-label="Chest — example value"></div>
+        <div class="mrow"><span class="mkey">Waist</span><input class="minput" value="88 cm" readonly aria-label="Waist — example value"></div>
         <div class="mrow"><span class="mkey">Inseam</span><input class="minput" value="81 cm" readonly aria-label="Inseam — example value"></div>
         <div class="mrow"><span class="mkey">Hips</span><input class="minput" value="100 cm" readonly aria-label="Hips — example value"></div>
         <div class="fit-result-box">
-          <div class="fit-result-head">FIT RESULT — COBALT BLUE JACKET (SIZE M)</div>
+          <div class="fit-result-head">FIT RESULT — RUST ZIP-UP JACKET (SIZE M)</div>
           <div class="fit-result-body">
-            <div class="fbar-row"><span class="fbar-label">Chest</span><div class="fbar-track"><div class="fbar-fill" style="width:92%"></div></div><span class="fbar-pct">92%</span></div>
-            <div class="fbar-row"><span class="fbar-label">Length</span><div class="fbar-track"><div class="fbar-fill" style="width:88%"></div></div><span class="fbar-pct">88%</span></div>
-            <div class="fbar-row"><span class="fbar-label">Waist</span><div class="fbar-track"><div class="fbar-fill" style="width:96%"></div></div><span class="fbar-pct">96%</span></div>
+            <div class="fbar-row"><span class="fbar-label">Chest</span><div class="fbar-track"><div class="fbar-fill" style="width:97%"></div></div><span class="fbar-pct">97%</span></div>
+            <div class="fbar-row"><span class="fbar-label">Length</span><div class="fbar-track"><div class="fbar-fill" style="width:97%"></div></div><span class="fbar-pct">97%</span></div>
+            <div class="fbar-row"><span class="fbar-label">Waist</span><div class="fbar-track"><div class="fbar-fill" style="width:97%"></div></div><span class="fbar-pct">97%</span></div>
           </div>
-          <div class="fit-verdict">✓ This jacket fits your body well. Chest and waist are accurate. Length runs slightly short for your height — consider sizing up.</div>
+          <div class="fit-verdict">✓ Size M suits these measurements. The room at the chest and waist is right for a relaxed jacket, and the length suits this height.</div>
         </div>
         <div style="padding:14px 22px;background:var(--sky-bg);border-top:1px solid var(--sky-brd);font-size:12px;color:var(--sky-text);font-style:italic">
-          This is what every shopper sees on Mirr before they buy.
+          An example, scored the same way as the products on Mirr.
         </div>
       </div>
     </div>
@@ -1380,118 +1265,105 @@ document.getElementById('nav-mobile-panel').addEventListener('keydown', function
 </footer>
 
 <script>
-// Hero demo state machine
-var hdCurrentStep = 0;
+// Hero fit demo (Sprint 107). Scores and size picks come from /fit-engine.js,
+// the same engine the product pages use. Garment measurements are examples;
+// the jacket's match the example store's entry in brands.json.
+(function() {
+  var fd = document.getElementById('fd');
+  if (!fd || typeof computeFit !== 'function') return;
+  var GARMENTS = {
+    jacket: { name: 'jacket', tryon_cat: 'upperbody', fit: 'relaxed', sample_size: 'M', dims: { chest: 58, waist: 56, length: 74 } },
+    crew:   { name: 'crew',   tryon_cat: 'upperbody', fit: 'regular', sample_size: 'M', dims: { chest: 55, waist: 53, length: 71 } }
+  };
+  var look = 'jacket', picked = null, timers = [], keys = ['chest', 'waist', 'height'];
+  var $ = function(id) { return document.getElementById(id); };
+  function body() { var m = {}; keys.forEach(function(k) { m[k] = +$('fd-' + k).value; }); return m; }
 
-function hdShow(id) {
-  ['hd-product','hd-upload','hd-processing','hd-result'].forEach(function(s) {
-    var el = document.getElementById(s);
-    if(el) el.style.display = 'none';
-  });
-  var target = document.getElementById(id);
-  if(target) target.style.display = 'block';
-}
-
-function hdStep(step) {
-  hdCurrentStep = step;
-  if(step === 1) {
-    // Show upload with progress bar animation
-    hdShow('hd-upload');
-    var fill = document.getElementById('hd-upload-fill');
-    var txt = document.getElementById('hd-upload-txt');
-    var photo = document.getElementById('hd-upload-photo');
-    var overlay = document.getElementById('hd-upload-overlay');
-    var progress = 0;
-    var iv = setInterval(function() {
-      progress += Math.random() * 12 + 3;
-      if(progress >= 100) { progress = 100; clearInterval(iv); }
-      if(fill) fill.style.width = progress + '%';
-      if(txt) {
-        if(progress < 40) txt.textContent = 'Uploading...';
-        else if(progress < 75) txt.textContent = 'Processing photo...';
-        else txt.textContent = 'Photo ready ✓';
-      }
-      // Fade photo in at 60% progress
-      if(progress >= 60) {
-        if(photo) photo.style.opacity = Math.min(1, (progress - 60) / 30).toString();
-        if(overlay) overlay.style.opacity = Math.max(0, 1 - (progress - 60) / 30).toString();
-      }
-      if(progress >= 100) setTimeout(function(){ hdStep(2); }, 500);
-    }, 80);
+  // Plain words for one measurement, from the same ease bands the score uses.
+  function girth(flat, bodyCm, fit) {
+    var ease = flat * 2 - bodyCm, band = FIT_EASE[fit];
+    if (ease < band.min) return 'about ' + Math.ceil(band.min - ease) + ' cm tight';
+    if (ease > band.max) return 'about ' + Math.ceil(ease - band.max) + ' cm loose';
+    return '';
   }
-  else if(step === 2) {
-    // Show processing animation
-    hdShow('hd-processing');
-    var steps = ['hdp1','hdp2','hdp3','hdp4'];
-    steps.forEach(function(id) {
-      var el = document.getElementById(id);
-      if(el) el.classList.remove('done','active');
-    });
-    document.getElementById('hdp1').classList.add('active');
-    steps.forEach(function(id, i) {
-      setTimeout(function() {
-        var el = document.getElementById(id);
-        if(el) { el.classList.remove('active'); el.classList.add('done'); }
-        if(i + 1 < steps.length) {
-          var next = document.getElementById(steps[i+1]);
-          if(next) next.classList.add('active');
-        }
-        if(i === steps.length - 1) setTimeout(function(){ hdStep(3); }, 300);
-      }, (i + 1) * 800);
-    });
+  function verdict(g, m, size, best) {
+    var d = gradeDims(g.dims, SIZE_STEPS.indexOf(size) - SIZE_STEPS.indexOf(g.sample_size));
+    var notes = [], c = girth(d.chest, m.chest, g.fit), w = girth(d.waist, m.waist, g.fit);
+    if (c) notes.push('chest ' + c);
+    if (w) notes.push('waist ' + w);
+    var len = d.length - m.height * 0.40;
+    if (Math.abs(len) > 5) notes.push('length about ' + Math.round(Math.abs(len)) + ' cm ' + (len > 0 ? 'long' : 'short'));
+    var lead = size === best ? 'Best size: ' + size + '.' : 'Size ' + size + ' (best is ' + best + ').';
+    var text = notes.length ? notes.join(', ') + '.' : 'chest, waist and length all sit right.';
+    return '<strong>' + lead + '</strong> ' + text.charAt(0).toUpperCase() + text.slice(1);
   }
-  else if(step === 3) {
-    // Show result with animated fit bars
-    hdShow('hd-result');
-    var bars = [
-      {id:'hf-chest', pid:'hp-chest', val:92},
-      {id:'hf-waist', pid:'hp-waist', val:85},
-      {id:'hf-hips',  pid:'hp-hips',  val:94},
-      {id:'hf-length',pid:'hp-length', val:88},
-    ];
-    // Reset bars first
-    bars.forEach(function(b) {
-      var el = document.getElementById(b.id);
-      var pe = document.getElementById(b.pid);
-      if(el) el.style.width = '0%';
-      if(pe) pe.textContent = '—';
+  function render() {
+    var m = body(), g = GARMENTS[look];
+    keys.forEach(function(k) {
+      $('fd-o-' + k).textContent = m[k] + ' cm';
+      $('fd-t-' + k).textContent = m[k] + ' cm';
     });
-    document.getElementById('hero-score').textContent = '—';
-    // Animate bars
-    bars.forEach(function(b, i) {
-      setTimeout(function() {
-        var el = document.getElementById(b.id);
-        var pe = document.getElementById(b.pid);
-        if(el) el.style.width = b.val + '%';
-        if(pe) pe.textContent = b.val + '%';
-      }, 200 + i * 250);
+    var best = g ? recommendSize(g, m).size : null, size = picked || best;
+    Array.prototype.forEach.call($('fd-sizes').children, function(b) {
+      var s = b.getAttribute('data-size');
+      b.querySelector('span').textContent = g ? computeFit(g, m, s).overall + '%' : '–';
+      b.disabled = !g;
+      b.setAttribute('aria-pressed', String(!!g && s === size));
     });
-    setTimeout(function() {
-      var sc = document.getElementById('hero-score');
-      if(sc) sc.textContent = '90%';
-    }, 200 + bars.length * 250 + 100);
-    // Auto-reset after 8 seconds to loop
-    setTimeout(function(){ hdReset(); }, 10000);
+    $('fd-verdict').innerHTML = g ? verdict(g, m, size, best) : 'Pick the jacket or the crew to see how each size would fit.';
   }
-}
+  function show(next) {
+    look = next; picked = null;
+    fd.setAttribute('data-look', next);
+    $('fd-tag').textContent = next === 'before' ? 'ORIGINAL PHOTO' : 'REAL TRY-ON RESULT';
+    fd.querySelectorAll('.fd-btn').forEach(function(b) {
+      b.setAttribute('aria-pressed', String(b.getAttribute('data-look') === next));
+    });
+    render();
+  }
+  function stopIntro() { timers.forEach(clearTimeout); timers = []; }
 
-function hdReset() {
-  // Reset all bars
-  ['hf-chest','hf-waist','hf-hips','hf-length'].forEach(function(id) {
-    var el = document.getElementById(id);
-    if(el) el.style.width = '0%';
+  SIZE_STEPS.forEach(function(s) {
+    var b = document.createElement('button');
+    b.type = 'button'; b.className = 'fd-size'; b.setAttribute('data-size', s);
+    b.innerHTML = s + '<span></span>';
+    b.addEventListener('click', function() { stopIntro(); fd.classList.remove('measuring'); picked = s; render(); });
+    $('fd-sizes').appendChild(b);
   });
-  ['hp-chest','hp-waist','hp-hips','hp-length','hero-score'].forEach(function(id) {
-    var el = document.getElementById(id);
-    if(el) el.textContent = '—';
+  fd.querySelectorAll('.fd-btn').forEach(function(b) {
+    b.addEventListener('click', function() { stopIntro(); fd.classList.remove('measuring'); show(b.getAttribute('data-look')); });
   });
-  hdShow('hd-product');
-}
+  var hideLines;
+  keys.forEach(function(k) {
+    $('fd-' + k).addEventListener('input', function() {
+      stopIntro(); picked = null;
+      if (look === 'before') show('jacket');
+      fd.classList.add('measuring');
+      clearTimeout(hideLines);
+      hideLines = setTimeout(function() { fd.classList.remove('measuring'); }, 1400);
+      render();
+    });
+  });
+  render();
 
-// Auto-start demo loop after 2 seconds
-window.addEventListener('load', function() {
-  setTimeout(function() { hdStep(1); }, 2000);
-});
+  // Intro, once: original photo, then its measurements, then the change of
+  // clothes. Any touch stops it. Skipped when the visitor prefers less motion.
+  if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  // Waits until the demo is on screen, because on phones it sits below the fold.
+  var touched = false;
+  ['pointerdown', 'keydown'].forEach(function(ev) { fd.addEventListener(ev, function() { touched = true; }, { once: true }); });
+  function intro() {
+    if (touched) return;
+    timers.push(setTimeout(function() { fd.classList.add('measuring'); }, 900));
+    timers.push(setTimeout(function() { fd.classList.remove('measuring'); show('jacket'); }, 3400));
+  }
+  if (!('IntersectionObserver' in window)) return;
+  show('before');
+  var io = new IntersectionObserver(function(es) {
+    if (es.some(function(e) { return e.isIntersecting; })) { io.disconnect(); intro(); }
+  }, { threshold: 0.4 });
+  io.observe(fd.querySelector('.fd-stage'));
+})();
 
 // Reveal
 const ro=new IntersectionObserver((es)=>{

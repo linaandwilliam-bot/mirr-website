@@ -821,7 +821,7 @@ body.embed-mode .embed-powered:hover{color:var(--sky-text)}
                garment's design proportions; the NUMBERS own fit truth. -->
           <div class="render-note" id="render-note">Rendered at the garment’s design proportions — your fit details are below.</div>
           <div class="tryon-note" id="tryon-note">
-            ✓ When live, these two images merge into one — you wearing the garment, fitted to your exact measurements using computer vision.
+            ✓ When live, these two images merge into one — you wearing the garment.
           </div>
 
           <!-- SAVE TO FITTING ROOM (Sprint 53) — revealed only for real results -->
@@ -1541,6 +1541,11 @@ function focusResultHeading() {
   if (h) { try { h.focus({ preventScroll: true }); } catch (e) { h.focus(); } }
 }
 
+// Each resubmit also counts towards the worker's 10-per-hour limit per visitor,
+// so keep this low.
+var QUEUE_RETRIES = 4;
+var QUEUE_WAIT_MS = 30000;
+
 function runTryOn() {
   // Reset UI
   document.getElementById('proc-state').style.display = 'block';
@@ -1571,7 +1576,12 @@ function runTryOn() {
   var stepLoop = startStepLoop();
 
   // STEP 1: Submit job to Worker — returns job_id in ~5 seconds
-  fetch(workerBase, {
+  // Sprint 107: PixelAPI holds ONE queued job for Mirr's account (max_queue 1),
+  // so a second shopper at the same moment is refused with queue_full. Wait and
+  // resubmit rather than showing them a failure. Nothing is charged for these.
+  var queueTries = 0;
+  function submitTryOn() {
+  return fetch(workerBase, {
     method: 'POST',
     headers: { 'Content-Type': 'application/json' },
     body: JSON.stringify({
@@ -1600,11 +1610,21 @@ function runTryOn() {
     }
     return res.json();
   })
+  .catch(function(e) {
+    if (e.pixelCode !== 'queue_full' || queueTries >= QUEUE_RETRIES) throw e;
+    queueTries++;
+    if (procTitle) procTitle.textContent = 'Another shopper is ahead of you. Yours is next...';
+    return new Promise(function(resolve) { setTimeout(resolve, QUEUE_WAIT_MS); }).then(submitTryOn);
+  });
+  }
+
+  submitTryOn()
   .then(function(data) {
     if (!data.success || !data.job_id) {
       throw new Error(data.error || 'No job_id returned');
     }
 
+    if (procTitle) procTitle.textContent = 'Generating your try-on...';
     console.log('Job submitted:', data.job_id, 'credits:', data.credits_used);
 
     // STEP 2: Poll /status every 3 seconds until completed
@@ -1786,7 +1806,7 @@ function showRealResult(resultSrc) {
   if (tags[1]) tags[1].textContent = 'YOU IN THIS';
 
   document.getElementById('tryon-note').textContent =
-    '✓ This is you wearing the garment — fitted to your exact measurements.';
+    '✓ This is how the garment looks on you. The fit scores below come from your measurements.';
 
   document.getElementById('result-state').style.display = 'block';
   focusResultHeading();
@@ -1818,6 +1838,9 @@ function showFallbackResult(hadError, errMsg, pixelCode) {
     }
     if (code === 'mirr_daily_cap') {
       return '⏱ Try-on is very busy today. Please try again tomorrow. Your fit scores below still work.';
+    }
+    if (code === 'queue_full') {
+      return '⏱ Lots of people are trying things on right now. Please try again in a minute. Your fit scores below still work.';
     }
     if (code === 'garment_image_insufficient_framing') {
       return '⚠ Garment image issue — showing side-by-side preview instead.';
@@ -3109,7 +3132,7 @@ validatePhoto = function(src, done) {
 // no credits, no fitting-room/measurement writes, and no tryon-completed
 // beacon (showRealResult never runs). Swap sample-shopper.jpg /
 // sample-result.jpg (and SAMPLE_PRODUCT below) to change the sample.
-var SAMPLE_PRODUCT = 2; // Cobalt Zip-Up Jacket — the garment in sample-result.jpg
+var SAMPLE_PRODUCT = 2; // Rust Zip-Up Jacket — the garment in sample-result.jpg
 var _sampleMode = false;
 var _sampleSaved = null; // originals for exact restore on exit
 
